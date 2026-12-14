@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strad.io: Territory War – real-time strategy for iPhone and Android</title>
+<script>
+// Language before the first paint: #en/#de, then ?lang=, then the browser. Nothing is stored.
+(function () {
+  var d = document.documentElement, h = location.hash.slice(1);
+  var q = (location.search.match(/[?&]lang=(de|en)(?:&|$)/) || [])[1];
+  var l = h === "de" || h === "en" ? h : q;
+  if (!l) l = /^de\b/i.test((navigator.languages || [navigator.language || ""])[0] || "") ? "de" : "en";
+  d.dataset.lang = l;
+  d.lang = l;
+  if (l === "de") document.title = "Strad.io: Weltherrschaft – Echtzeit-Strategie für iPhone und Android";
+})();
+</script>
+<meta name="description" content="Strad.io: Territory War is a real-time strategy game for iPhone and Android. Take territory with a tap. Play offline, with friends or in ranked matches.">
+<link rel="canonical" href="https://stradio.torchtechnology.de/">
+<meta name="apple-itunes-app" content="app-id=6773037986">
+<meta name="theme-color" content="#0e1b3d">
+<link rel="icon" type="image/png" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Strad.io">
+<meta property="og:title" content="Strad.io: Territory War">
+<meta property="og:description" content="Real-time map conquest for iPhone and Android. Play offline, with friends or in ranked matches.">
+<meta property="og:url" content="https://stradio.torchtechnology.de/">
+<meta property="og:image" content="https://stradio.torchtechnology.de/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Strad.io: Territory War app icon next to two App Store screenshots of the game">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --night: #0e1b3d;
+  --night-deep: #0a1430;
+  --cream: #fff3df;
+  --ink: #172850;
+  --ink-soft: #516079;
+  --line-cream: #d6c4a6;
+  --on-night: #fff3df;
+  --on-night-soft: #c3cde6;
+  --line-night: rgba(255, 243, 223, .16);
+  --blue: #194dd4;
+  --focus: #8fb0ff;
+  color-scheme: dark;
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--on-night);
+  background: var(--night);
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; }
+a { color: inherit; text-underline-offset: .18em; }
+a:focus-visible, .strip:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { margin: 0; line-height: 1.12; text-wrap: balance; letter-spacing: -.015em; }
+h1 { font-size: clamp(2.15rem, 7.4vw, 3.6rem); font-weight: 800; }
+h2 { font-size: clamp(1.6rem, 5vw, 2.3rem); font-weight: 800; }
+h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: 0; }
+p { margin: 0; }
+:lang(de) { hyphens: auto; }
+.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+.kicker { font-size: .8rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; text-wrap: balance; color: var(--on-night-soft); }
+
+/* Language: JS picks one section; without JS the #de anchor switches. */
+#de { display: none; }
+html[data-lang="de"] #de, html:not([data-lang]) #de:target { display: block; }
+html[data-lang="de"] #en, html:not([data-lang]):has(#de:target) #en { display: none; }
+
+.top { border-bottom: 1px solid var(--line-night); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.1rem; text-decoration: none; white-space: nowrap; hyphens: manual; }
+.brand img { width: 2rem; height: 2rem; border-radius: 22.5%; }
+.langs { display: flex; gap: .25rem; }
+.langs a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; border-radius: 999px; font-size: .95rem; font-weight: 600; text-decoration: none; color: var(--on-night-soft); }
+.langs a[aria-current="true"] { background: var(--blue); color: #fff; }
+
+.hero { padding: 2.5rem 0 3rem; text-align: center; }
+.hero .icon { display: block; width: 5.5rem; height: 5.5rem; margin: 0 auto 1.4rem; border-radius: 22.5%; }
+.hero h1 { margin: .7rem auto 0; max-width: 16ch; }
+.lead { max-width: 34rem; margin: 1.1rem auto 0; font-size: 1.1rem; color: var(--on-night-soft); }
+.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.75rem; }
+.badges a { display: block; border-radius: 9px; }
+.badges img { display: block; height: 3rem; width: auto; }
+
+.strip { margin: 2.75rem auto 0; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 1.25rem; scrollbar-width: none; overscroll-behavior-x: contain; }
+.strip::-webkit-scrollbar { display: none; }
+.strip ul { display: flex; width: max-content; margin: 0 auto; padding: 0 1.25rem; list-style: none; }
+.strip li { width: min(62vw, 287px); scroll-snap-align: start; }
+.strip li + li { margin-left: -1px; } /* the panels form one picture: no hairline between them */
+.strip img { display: block; width: 100%; height: auto; }
+.strip li:first-child img { border-radius: 1.25rem 0 0 1.25rem; }
+.strip li:last-child img { border-radius: 0 1.25rem 1.25rem 0; }
+
+.about { background: var(--cream); color: var(--ink); padding: 3rem 0; }
+.about .kicker { color: var(--ink-soft); }
+.about h2 { margin-top: .6rem; max-width: 20ch; }
+.about > .wrap > p { max-width: 40rem; margin-top: 1rem; color: var(--ink-soft); }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: 1.75rem 2rem; margin: 2.25rem 0 0; padding: 0; list-style: none; }
+.features li { border-top: 1px solid var(--line-cream); padding-top: 1rem; }
+.features p { margin-top: .4rem; color: var(--ink-soft); font-size: 1rem; }
+
+.news { padding: 3rem 0; }
+.card { max-width: 40rem; margin-inline: auto; padding: 1.75rem; border-radius: 1.25rem; background: var(--cream); color: var(--ink); }
+.card .version { margin-top: .35rem; font-size: .9rem; font-weight: 600; color: var(--ink-soft); }
+.card p:last-child { margin-top: 1rem; }
+
+.closing { padding: 3rem 0 3.5rem; border-top: 1px solid var(--line-night); text-align: center; }
+.closing .icon { display: block; width: 4.5rem; height: 4.5rem; margin: 0 auto 1.25rem; border-radius: 22.5%; }
+
+.foot { background: var(--night-deep); padding: 2rem 0 2.5rem; font-size: .95rem; color: var(--on-night-soft); }
+.foot nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.foot nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--on-night); }
+.foot p { margin-top: 1rem; }
+.foot .marks { font-size: .8125rem; line-height: 1.5; }
+
+/* Phones: a download bar once the badges above have scrolled away (JS only). */
+.getbar { display: none; }
+@media (max-width: 719px) {
+  .getbar {
+    display: flex; align-items: center; justify-content: center; gap: .6rem;
+    position: fixed; inset: auto 0 0; z-index: 10;
+    padding: .6rem 1rem; background: var(--night-deep); border-top: 1px solid var(--line-night);
+    transform: translateY(110%); visibility: hidden;
+    transition: transform .2s ease-out, visibility 0s linear .2s;
+  }
+  .getbar img { display: block; height: 2.5rem; width: auto; }
+  .getbar .mini { width: 2.5rem; height: 2.5rem; border-radius: 22.5%; }
+  html.bar-on .getbar { transform: none; visibility: visible; transition-delay: 0s; }
+  .foot { padding-bottom: 5.5rem; }
+}
+@media (max-width: 379px) {
+  .getbar .mini { display: none; }
+  .langs a { padding: 0 .7rem; }
+  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (min-width: 720px) {
+  .hero { padding: 4rem 0 4.5rem; }
+  .hero .icon { width: 6.5rem; height: 6.5rem; }
+  .about, .news { padding: 3.5rem 0; }
+  .closing { padding: 3.5rem 0 4rem; }
+  .card { padding: 2.25rem; }
+}
+@media (min-width: 1100px) {
+  .about, .news { padding: 4rem 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .getbar { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/icon.png" width="180" height="180" alt=""><span>Strad.io</span></a>
+    <nav class="langs" aria-label="Language / Sprache">
+      <a href="#en" hreflang="en" lang="en" data-set-lang="en" aria-current="true">English</a>
+      <a href="#de" hreflang="de" lang="de" data-set-lang="de">Deutsch</a>
+    </nav>
+  </div>
+</header>
+
+<div id="en" lang="en">
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <img class="icon" src="/img/icon.png" width="180" height="180" alt="">
+        <p class="kicker">Real-time strategy for iPhone and Android</p>
+        <h1>Strad.io: Territory War</h1>
+        <p class="lead">Take territory with a tap. Play a quick offline duel, invite friends to a private room or compete in ranked matches.</p>
+        <div class="badges">
+          <a href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-en.svg" width="144" height="48" alt="Download on the App Store"></a>
+          <a href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-en.png" width="161" height="48" alt="Get it on Google Play"></a>
+        </div>
+      </div>
+      <div class="strip" tabindex="0" role="region" aria-label="Screenshots">
+        <ul>
+          <li><img src="/img/en-1.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Conquer the world. A live match on the Classic World map, you hold 6 of 38 territories."></li>
+          <li><img src="/img/en-2.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Go for the crown. The ranked screen with 1v1 duels, four-player battles and a Gold rating."></li>
+          <li><img src="/img/en-3.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Play with friends. A private room with a code to share."></li>
+          <li><img src="/img/en-4.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Choose your battlefield. The map picker with match pace and victory goal."></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="wrap">
+        <p class="kicker">About the game</p>
+        <h2>Raise an army. Take the map.</h2>
+        <p>Strad.io is a real-time territory strategy game. Tap a neighboring territory to attack, move troops through land you control and build up your forces as reinforcements arrive.</p>
+        <ul class="features">
+          <li><h3>Play at your pace</h3><p>Start a quick offline duel or set up your own match: map, pace, victory goal and an optional five- or ten-minute limit.</p></li>
+          <li><h3>Invite friends</h3><p>Create a private room for up to four players, share the code and start when everyone is ready.</p></li>
+          <li><h3>Climb the ranks</h3><p>Play 1v1 duels or four-player battles, each with its own seasonal rating and leaderboard. Bots can fill open seats after a short wait.</p></li>
+          <li><h3>Master all eight maps</h3><p>Learn the basics in the guided tutorial, then take on each map’s tactical challenge to unlock new passport designs.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="news">
+      <div class="wrap">
+        <div class="card">
+          <h2>What’s new</h2>
+          <p class="version">Current version 1.2.1</p>
+          <p>Getting into a match is now clearer. Three steps show where you are, and when you pick your start, a large clock shows how much time is left.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <img class="icon" src="/img/icon.png" width="180" height="180" alt="">
+        <h2>Ready to take the map?</h2>
+        <div class="badges">
+          <a href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-en.svg" width="144" height="48" alt="Download on the App Store"></a>
+          <a href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-en.png" width="161" height="48" alt="Get it on Google Play"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <nav aria-label="Legal">
+        <a href="/support.html#en">Support</a>
+        <a href="/privacy.html#en">Privacy policy</a>
+        <a href="/terms.html#en">Terms of use</a>
+        <a href="/imprint.html#en">Legal notice</a>
+      </nav>
+      <p>Strad.io is a game by TORCHTECHNOLOGY&nbsp;LTD.</p>
+      <p class="marks">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    </div>
+  </footer>
+
+  <div class="getbar">
+    <img class="mini" src="/img/icon.png" width="180" height="180" alt="">
+    <a href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-en.svg" width="120" height="40" alt="Download on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-en.png" width="134" height="40" alt="Get it on Google Play"></a>
+  </div>
+</div>
+
+<div id="de" lang="de">
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <img class="icon" src="/img/icon.png" width="180" height="180" alt="">
+        <p class="kicker">Echtzeit-Strategie für iPhone und Android</p>
+        <h1>Strad.io: Weltherrschaft</h1>
+        <p class="lead">Tippe zum Angriff und erobere die Karte. Spiel offline, lade Freunde in einen privaten Raum ein oder steig in der Rangliste auf.</p>
+        <div class="badges">
+          <a href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-de.svg" width="144" height="48" alt="Laden im App Store"></a>
+          <a href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-de.png" width="161" height="48" alt="Jetzt bei Google Play"></a>
+        </div>
+      </div>
+      <div class="strip" tabindex="0" role="region" aria-label="Bildschirmfotos">
+        <ul>
+          <li><img src="/img/de-1.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Erobere die Welt. Eine laufende Partie auf der Weltkarte, du hältst 6 von 38 Gebieten."></li>
+          <li><img src="/img/de-2.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Hol dir die Krone. Die Rangliste mit Duellen, Partien zu viert und der Wertung Gold."></li>
+          <li><img src="/img/de-3.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Spiel mit Freunden. Ein privater Raum mit Code zum Teilen."></li>
+          <li><img src="/img/de-4.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Wähle dein Schlachtfeld. Die Kartenauswahl mit Spieltempo und Siegziel."></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="wrap">
+        <p class="kicker">Über das Spiel</p>
+        <h2>Sammle Truppen. Erobere die Karte.</h2>
+        <p>Strad.io ist ein Strategiespiel in Echtzeit. Tippe auf ein Nachbargebiet, um anzugreifen, verlege Truppen durch eigene Gebiete und bau deine Armee mit laufender Verstärkung aus.</p>
+        <ul class="features">
+          <li><h3>Spiel in deinem Tempo</h3><p>Starte ein kurzes Offline-Duell oder stell deine Partie selbst ein: Karte, Tempo, Siegziel und auf Wunsch ein Zeitlimit von fünf oder zehn Minuten.</p></li>
+          <li><h3>Lade Freunde ein</h3><p>Erstelle einen privaten Raum für bis zu vier Spieler, teile den Code und leg los, sobald alle bereit sind.</p></li>
+          <li><h3>Steig in der Rangliste auf</h3><p>Miss dich in Duellen oder Partien zu viert, jedes Format mit eigener Saisonwertung und Bestenliste. Nach kurzer Wartezeit können Bots freie Plätze besetzen.</p></li>
+          <li><h3>Meistere alle acht Karten</h3><p>Lerne im Tutorial die Grundlagen und löse dann auf jeder Karte eine taktische Aufgabe, um neue Motive für deinen Spielerpass freizuschalten.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="news">
+      <div class="wrap">
+        <div class="card">
+          <h2>Neu in dieser Version</h2>
+          <p class="version">Aktuelle Version 1.2.1</p>
+          <p>Der Weg in eine Partie ist jetzt klarer. Drei Schritte zeigen dir, wo du gerade stehst, und bei der Startwahl siehst du an einer großen Uhr, wie viel Zeit noch bleibt.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <img class="icon" src="/img/icon.png" width="180" height="180" alt="">
+        <h2>Bereit für deine erste Partie?</h2>
+        <div class="badges">
+          <a href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-de.svg" width="144" height="48" alt="Laden im App Store"></a>
+          <a href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-de.png" width="161" height="48" alt="Jetzt bei Google Play"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <nav aria-label="Rechtliches">
+        <a href="/support.html#de">Support</a>
+        <a href="/privacy.html#de">Datenschutz</a>
+        <a href="/terms.html#de">Nutzungsbedingungen</a>
+        <a href="/imprint.html#de">Impressum</a>
+      </nav>
+      <p>Strad.io ist ein Spiel der TORCHTECHNOLOGY&nbsp;LTD.</p>
+      <p class="marks">Apple und das Apple-Logo sind Marken der Apple Inc., die in den USA und weiteren Ländern eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Google Play und das Google Play-Logo sind Marken der Google LLC.</p>
+    </div>
+  </footer>
+
+  <div class="getbar">
+    <img class="mini" src="/img/icon.png" width="180" height="180" alt="">
+    <a href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-de.svg" width="120" height="40" alt="Laden im App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-de.png" width="134" height="40" alt="Jetzt bei Google Play"></a>
+  </div>
+</div>
+
+<script>
+(function () {
+  var d = document.documentElement;
+  var titles = {
+    en: "Strad.io: Territory War – real-time strategy for iPhone and Android",
+    de: "Strad.io: Weltherrschaft – Echtzeit-Strategie für iPhone und Android"
+  };
+  var links = document.querySelectorAll("[data-set-lang]");
+  function show(l) {
+    d.dataset.lang = l;
+    d.lang = l;
+    document.title = titles[l];
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].dataset.setLang === l) links[i].setAttribute("aria-current", "true");
+      else links[i].removeAttribute("aria-current");
+    }
+  }
+  show(d.dataset.lang === "de" ? "de" : "en");
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function (e) {
+      e.preventDefault();
+      show(this.dataset.setLang);
+      history.replaceState(null, "", "#" + this.dataset.setLang);
+    });
+  }
+  addEventListener("hashchange", function () {
+    var h = location.hash.slice(1);
+    if (h === "de" || h === "en") show(h);
+  });
+
+  // Phones: the download bar shows while no badge row is on screen.
+  if (!("IntersectionObserver" in window)) return;
+  var onScreen = new Set();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target);
+    });
+    d.classList.toggle("bar-on", onScreen.size === 0);
+  });
+  document.querySelectorAll(".badges").forEach(function (b) { io.observe(b); });
+})();
+</script>
+</body>
+</html>
