@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Strad.io: Territory War – real-time strategy for iPhone and Android</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strad.io: Weltherrschaft – Echtzeit-Strategie für iPhone und Android</title>
 <script>
-// Language before the first paint: #en/#de, then ?lang=, then the browser. Nothing is stored.
+// Before the first paint: language (#de/#en, then ?lang=, then the browser; nothing is stored) and device (store badge).
 (function () {
   var d = document.documentElement, h = location.hash.slice(1);
   var q = (location.search.match(/[?&]lang=(de|en)(?:&|$)/) || [])[1];
@@ -13,15 +13,21 @@
   if (!l) l = /^de\b/i.test((navigator.languages || [navigator.language || ""])[0] || "") ? "de" : "en";
   d.dataset.lang = l;
   d.lang = l;
-  if (l === "de") document.title = "Strad.io: Weltherrschaft – Echtzeit-Strategie für iPhone und Android";
+  if (l === "en") { d.classList.add("en-pending"); document.title = "Strad.io: Territory War – real-time strategy for iPhone and Android"; }
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  d.dataset.dev = ios ? "ios" : /Android/i.test(ua) ? "android" : "other";
 })();
 </script>
-<meta name="description" content="Strad.io: Territory War is a real-time strategy game for iPhone and Android. Take territory with a tap. Play offline, with friends or in ranked matches.">
+<style>html.en-pending body { visibility: hidden; }</style>
+<meta name="description" content="Strad.io ist ein Strategiespiel in Echtzeit für iPhone und Android. Tippe zum Angriff und erobere die Karte: offline, mit Freunden oder in der Rangliste. Kostenlos, ohne Werbung.">
 <link rel="canonical" href="https://stradio.torchtechnology.de/">
 <meta name="apple-itunes-app" content="app-id=6773037986">
-<meta name="theme-color" content="#0e1b3d">
+<meta name="theme-color" content="#5bbcf6">
 <link rel="icon" type="image/png" href="/img/icon.png">
 <link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Strad.io">
 <meta property="og:title" content="Strad.io: Territory War">
@@ -31,339 +37,340 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Strad.io: Territory War app icon next to two App Store screenshots of the game">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-:root {
-  --night: #0e1b3d;
-  --night-deep: #0a1430;
-  --cream: #fff3df;
-  --ink: #172850;
-  --ink-soft: #516079;
-  --line-cream: #d6c4a6;
-  --on-night: #fff3df;
-  --on-night-soft: #c3cde6;
-  --line-night: rgba(255, 243, 223, .16);
-  --blue: #194dd4;
-  --focus: #8fb0ff;
-  color-scheme: dark;
-  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: var(--on-night);
-  background: var(--night);
-  -webkit-text-size-adjust: 100%;
-}
-* { box-sizing: border-box; }
-body { margin: 0; }
-img { max-width: 100%; }
-a { color: inherit; text-underline-offset: .18em; }
-a:focus-visible, .strip:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
-h1, h2, h3 { margin: 0; line-height: 1.12; text-wrap: balance; letter-spacing: -.015em; }
-h1 { font-size: clamp(2.15rem, 7.4vw, 3.6rem); font-weight: 800; }
-h2 { font-size: clamp(1.6rem, 5vw, 2.3rem); font-weight: 800; }
-h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: 0; }
-p { margin: 0; }
-:lang(de) { hyphens: auto; }
-.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
-.kicker { font-size: .8rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; text-wrap: balance; color: var(--on-night-soft); }
-
-/* Language: JS picks one section; without JS the #de anchor switches. */
-#de { display: none; }
-html[data-lang="de"] #de, html:not([data-lang]) #de:target { display: block; }
-html[data-lang="de"] #en, html:not([data-lang]):has(#de:target) #en { display: none; }
-
-.top { border-bottom: 1px solid var(--line-night); }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; }
-.brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.1rem; text-decoration: none; white-space: nowrap; hyphens: manual; }
-.brand img { width: 2rem; height: 2rem; border-radius: 22.5%; }
-.langs { display: flex; gap: .25rem; }
-.langs a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; border-radius: 999px; font-size: .95rem; font-weight: 600; text-decoration: none; color: var(--on-night-soft); }
-.langs a[aria-current="true"] { background: var(--blue); color: #fff; }
-
-.hero { padding: 2.5rem 0 3rem; text-align: center; }
-.hero .icon { display: block; width: 5.5rem; height: 5.5rem; margin: 0 auto 1.4rem; border-radius: 22.5%; }
-.hero h1 { margin: .7rem auto 0; max-width: 16ch; }
-.lead { max-width: 34rem; margin: 1.1rem auto 0; font-size: 1.1rem; color: var(--on-night-soft); }
-.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.75rem; }
-.badges a { display: block; border-radius: 9px; }
-.badges img { display: block; height: 3rem; width: auto; }
-
-.strip { margin: 2.75rem auto 0; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 1.25rem; scrollbar-width: none; overscroll-behavior-x: contain; }
-.strip::-webkit-scrollbar { display: none; }
-.strip ul { display: flex; width: max-content; margin: 0 auto; padding: 0 1.25rem; list-style: none; }
-.strip li { width: min(62vw, 287px); scroll-snap-align: start; }
-.strip li + li { margin-left: -1px; } /* the panels form one picture: no hairline between them */
-.strip img { display: block; width: 100%; height: auto; }
-.strip li:first-child img { border-radius: 1.25rem 0 0 1.25rem; }
-.strip li:last-child img { border-radius: 0 1.25rem 1.25rem 0; }
-
-.about { background: var(--cream); color: var(--ink); padding: 3rem 0; }
-.about .kicker { color: var(--ink-soft); }
-.about h2 { margin-top: .6rem; max-width: 20ch; }
-.about > .wrap > p { max-width: 40rem; margin-top: 1rem; color: var(--ink-soft); }
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: 1.75rem 2rem; margin: 2.25rem 0 0; padding: 0; list-style: none; }
-.features li { border-top: 1px solid var(--line-cream); padding-top: 1rem; }
-.features p { margin-top: .4rem; color: var(--ink-soft); font-size: 1rem; }
-
-.news { padding: 3rem 0; }
-.card { max-width: 40rem; margin-inline: auto; padding: 1.75rem; border-radius: 1.25rem; background: var(--cream); color: var(--ink); }
-.card .version { margin-top: .35rem; font-size: .9rem; font-weight: 600; color: var(--ink-soft); }
-.card p:last-child { margin-top: 1rem; }
-
-.closing { padding: 3rem 0 3.5rem; border-top: 1px solid var(--line-night); text-align: center; }
-.closing .icon { display: block; width: 4.5rem; height: 4.5rem; margin: 0 auto 1.25rem; border-radius: 22.5%; }
-
-.foot { background: var(--night-deep); padding: 2rem 0 2.5rem; font-size: .95rem; color: var(--on-night-soft); }
-.foot nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-.foot nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--on-night); }
-.foot p { margin-top: 1rem; }
-.foot .marks { font-size: .8125rem; line-height: 1.5; }
-
-/* Phones: a download bar once the badges above have scrolled away (JS only). */
-.getbar { display: none; }
-@media (max-width: 719px) {
-  .getbar {
-    display: flex; align-items: center; justify-content: center; gap: .6rem;
-    position: fixed; inset: auto 0 0; z-index: 10;
-    padding: .6rem 1rem; background: var(--night-deep); border-top: 1px solid var(--line-night);
-    transform: translateY(110%); visibility: hidden;
-    transition: transform .2s ease-out, visibility 0s linear .2s;
-  }
-  .getbar img { display: block; height: 2.5rem; width: auto; }
-  .getbar .mini { width: 2.5rem; height: 2.5rem; border-radius: 22.5%; }
-  html.bar-on .getbar { transform: none; visibility: visible; transition-delay: 0s; }
-  .foot { padding-bottom: 5.5rem; }
-}
-@media (max-width: 379px) {
-  .getbar .mini { display: none; }
-  .langs a { padding: 0 .7rem; }
-  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
-@media (min-width: 720px) {
-  .hero { padding: 4rem 0 4.5rem; }
-  .hero .icon { width: 6.5rem; height: 6.5rem; }
-  .about, .news { padding: 3.5rem 0; }
-  .closing { padding: 3.5rem 0 4rem; }
-  .card { padding: 2.25rem; }
-}
-@media (min-width: 1100px) {
-  .about, .news { padding: 4rem 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .getbar { transition: none; }
-}
-</style>
 </head>
 <body>
-<header class="top">
+<a class="skip" href="#main" data-en="Skip to content">Zum Inhalt</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 64 64"><path d="M14 59V7" fill="none" stroke="#172850" stroke-width="4.5" stroke-linecap="round"/><path d="M16 9c8-4 14 4 22 0s12-2 17 0v23c-5-2-9-4-17 0s-14-4-22 0z" fill="#ff4d8f" stroke="#172850" stroke-width="3.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 80 66"><path d="M9 50 4 15l20 16L40 5l16 26 20-16-5 35z" fill="#ffca4d" stroke="#172850" stroke-width="4" stroke-linejoin="round"/><rect x="9" y="50" width="62" height="10" rx="3" fill="#ffca4d" stroke="#172850" stroke-width="4"/><circle cx="40" cy="38" r="5" fill="#ff4d8f" stroke="#172850" stroke-width="3"/></symbol>
+</svg>
+
+<header class="header">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/img/icon.png" width="180" height="180" alt=""><span>Strad.io</span></a>
-    <nav class="langs" aria-label="Language / Sprache">
-      <a href="#en" hreflang="en" lang="en" data-set-lang="en" aria-current="true">English</a>
-      <a href="#de" hreflang="de" lang="de" data-set-lang="de">Deutsch</a>
+    <a class="logo" href="/" aria-label="Strad.io">
+      <img src="/img/icon.png" width="180" height="180" alt="">
+      <span class="logo-word">Strad.io</span>
+    </a>
+    <nav class="nav" aria-label="Seiten" data-en-aria="Sections">
+      <a href="#so-gehts" data-en="How to play">So geht's</a>
+      <a href="#modi" data-en="Modes">Modi</a>
+      <a href="#rangliste" data-en="Ranked">Rangliste</a>
+      <a href="#karten" data-en="Maps">Karten</a>
+      <a href="#fragen" data-en="FAQ">Fragen</a>
     </nav>
+    <div class="head-right">
+      <div class="langs" aria-label="Sprache / Language">
+        <a href="#de" hreflang="de" lang="de" data-set-lang="de">DE</a>
+        <a href="#en" hreflang="en" lang="en" data-set-lang="en">EN</a>
+      </div>
+      <a class="btn btn-ink" id="head-get" href="#laden" data-en="Get the app">App laden</a>
+    </div>
   </div>
 </header>
 
-<div id="en" lang="en">
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <img class="icon" src="/img/icon.png" width="180" height="180" alt="">
-        <p class="kicker">Real-time strategy for iPhone and Android</p>
-        <h1>Strad.io: Territory War</h1>
-        <p class="lead">Take territory with a tap. Play a quick offline duel, invite friends to a private room or compete in ranked matches.</p>
+<main id="main">
+  <section class="hero">
+    <svg class="float f1" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-flag"/></svg>
+    <svg class="float f2" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-flag"/></svg>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="tag" data-en="Real-time strategy for iPhone and Android">Echtzeit-Strategie für iPhone und Android</p>
+        <h1 data-en='Conquer <span class="hl">the world.</span>'>Erobere <span class="hl">die Welt.</span></h1>
+        <p class="lead" data-en="Gather troops, tap to attack and take the map. Offline, with friends or in ranked matches.">Sammle Truppen, tippe zum Angriff und erobere die Karte. Offline, mit Freunden oder in der Rangliste.</p>
         <div class="badges">
-          <a href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-en.svg" width="144" height="48" alt="Download on the App Store"></a>
-          <a href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-en.png" width="161" height="48" alt="Get it on Google Play"></a>
+          <a class="only-ios" href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-de.svg" data-en-src="/img/app-store-en.svg" width="144" height="48" alt="Laden im App Store" data-en-alt="Download on the App Store"></a>
+          <a class="only-android" href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-de.png" data-en-src="/img/google-play-en.png" width="161" height="48" alt="Jetzt bei Google Play" data-en-alt="Get it on Google Play"></a>
         </div>
-      </div>
-      <div class="strip" tabindex="0" role="region" aria-label="Screenshots">
-        <ul>
-          <li><img src="/img/en-1.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Conquer the world. A live match on the Classic World map, you hold 6 of 38 territories."></li>
-          <li><img src="/img/en-2.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Go for the crown. The ranked screen with 1v1 duels, four-player battles and a Gold rating."></li>
-          <li><img src="/img/en-3.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Play with friends. A private room with a code to share."></li>
-          <li><img src="/img/en-4.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Choose your battlefield. The map picker with match pace and victory goal."></li>
+        <ul class="trust plain">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-en="Free, no purchases">Kostenlos, ohne Käufe</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-en="No ads">Keine Werbung</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-en="Plays offline">Auch offline</span></li>
         </ul>
       </div>
-    </section>
 
-    <section class="about">
-      <div class="wrap">
-        <p class="kicker">About the game</p>
-        <h2>Raise an army. Take the map.</h2>
-        <p>Strad.io is a real-time territory strategy game. Tap a neighboring territory to attack, move troops through land you control and build up your forces as reinforcements arrive.</p>
-        <ul class="features">
-          <li><h3>Play at your pace</h3><p>Start a quick offline duel or set up your own match: map, pace, victory goal and an optional five- or ten-minute limit.</p></li>
-          <li><h3>Invite friends</h3><p>Create a private room for up to four players, share the code and start when everyone is ready.</p></li>
-          <li><h3>Climb the ranks</h3><p>Play 1v1 duels or four-player battles, each with its own seasonal rating and leaderboard. Bots can fill open seats after a short wait.</p></li>
-          <li><h3>Master all eight maps</h3><p>Learn the basics in the guided tutorial, then take on each map’s tactical challenge to unlock new passport designs.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="news">
-      <div class="wrap">
-        <div class="card">
-          <h2>What’s new</h2>
-          <p class="version">Current version 1.2.1</p>
-          <p>Getting into a match is now clearer. Three steps show where you are, and when you pick your start, a large clock shows how much time is left.</p>
+      <div class="game" id="game">
+        <span class="game-label" data-en="Play now">Jetzt spielen</span>
+        <div class="board">
+          <div class="board-head">
+            <div>
+              <strong id="game-title" data-en="Blitz round: world domination">Blitzrunde: Weltherrschaft</strong>
+              <small data-en="Classic World map · you against three bots">Klassische Weltkarte · du gegen drei Bots</small>
+            </div>
+            <span class="clock" id="clock" role="timer" aria-label="Restzeit" data-en-aria="Time left">1:30</span>
+          </div>
+          <div class="score" id="score" aria-live="off">
+            <span class="chip c-azure" data-p="0"><span data-en="You">Du</span>&nbsp;<b>0</b></span>
+            <span class="chip c-rose" data-p="1">Pink&nbsp;<b>0</b></span>
+            <span class="chip c-violet" data-p="2"><span data-en="Purple">Lila</span>&nbsp;<b>0</b></span>
+            <span class="chip c-lime" data-p="3"><span data-en="Green">Grün</span>&nbsp;<b>0</b></span>
+            <small class="of" data-en="of 38 territories">von 38 Gebieten</small>
+          </div>
+          <div class="map" id="map">
+            <div class="scroller" id="scroller">
+<!-- board:start -->
+<svg class="world" viewBox="24 22 1588 840" role="group" aria-labelledby="game-title">
+<rect class="sea" x="24" y="22" width="1588" height="840"/>
+<path class="grid" d="M100 22V862M200 22V862M300 22V862M400 22V862M500 22V862M600 22V862M700 22V862M800 22V862M900 22V862M1000 22V862M1100 22V862M1200 22V862M1300 22V862M1400 22V862M1500 22V862M24 100H1612M24 200H1612M24 300H1612M24 400H1612M24 500H1612M24 600H1612M24 700H1612M24 800H1612"/>
+<path class="lanes" d="M457 42L454 40M573 125L571 113M693 193L638 142M774 161L644 135M802 223L745 244M722 274L725 264M933 183L929 176M759 399L760 344M695 408L697 403M937 436L919 398M616 520L529 596M1074 670L1058 662M46 136L28 130M1596 153L1608 147M1073 515L1071 518M1458 319L1459 310M1411 417L1398 411M1429 580L1407 590M1388 648L1377 626M1460 631L1469 614"/>
+<g class="compass" transform="translate(655 768)" aria-hidden="true"><circle r="46"/><path class="ns" d="M0 -40L9 0L0 40L-9 0Z"/><path d="M-40 0L0 8L40 0L0 -8Z"/><text y="-52">N</text></g>
+<g class="lands">
+<path class="t k-na o-n" data-i="0" d="M123 168 129 173 137 176 146 176 153 180 160 190 159 187 164 190 166 190 165 184 179 216 179 219 181 219 183 224 184 222 185 214 180 209 167 181 163 180 159 184 156 184 151 174 146 173 144 154 144 109 101 101 78 103 58 113 55 120 72 130 65 126 69 131 61 129 54 130 47 133 46 136 49 140 71 142 71 146 56 153 53 158 54 163 58 166 59 169 56 170 56 173 58 176 61 176 65 172 67 175 66 184 71 188 81 185 85 188 84 195 78 205 67 217 66 221 75 215 94 194 98 187 97 181 99 176 103 171 113 163 111 165 114 168 108 169 106 173 104 180 107 181 113 178 117 174 119 168ZM100 202 102 198 100 196 94 202 96 204ZM171 213 177 223 176 216 172 210Z"/>
+<path class="t k-na o-n" data-i="1" d="M174 195 180 209 185 214 184 229 186 233 189 233 193 237 190 236 190 246 191 247 191 246 195 250 197 246 196 254 198 254 198 255 196 258 198 260 205 261 210 267 217 280 308 280 339 280 339 278 343 283 357 290 368 288 381 298 393 314 396 329 393 348 394 350 406 343 409 339 409 334 414 333 417 329 432 297 434 288 432 286 434 288 442 273 449 268 458 268 466 263 475 247 475 241 470 231 466 231 462 237 464 232 468 228 468 225 461 220 462 216 457 205 458 204 454 193 455 190 453 191 454 189 451 177 449 175 448 177 446 188 444 192 439 194 438 193 439 190 435 186 435 181 433 178 435 169 433 164 427 157 421 155 414 156 412 161 413 171 411 190 414 195 416 206 409 221 408 230 410 242 408 259 406 259 401 252 397 242 396 228 392 221 386 221 357 202 352 204 349 200 346 189 344 191 342 187 341 177 342 167 346 159 350 154 356 152 355 149 349 146 351 145 362 145 370 143 373 139 370 136 357 133 375 135 378 133 379 131 377 130 394 127 398 123 396 119 399 112 385 108 382 110 384 113 382 117 376 122 373 122 369 114 366 112 362 116 360 116 357 113 357 111 359 111 352 109 350 108 353 107 351 103 344 97 338 97 335 103 336 107 345 111 343 115 345 115 338 121 338 125 336 128 334 127 337 126 334 122 335 119 314 121 303 119 297 116 288 115 282 117 290 117 285 120 283 123 285 128 276 122 267 120 252 120 255 118 247 115 230 110 219 109 213 110 210 110 209 107 205 110 201 109 196 105 188 106 173 115 174 112 184 108 169 111 164 113 165 115 144 109 144 154 146 173 151 174 156 184 159 184 163 180 167 181ZM411 91 403 93 404 91 400 85 386 86 383 88 386 89 383 89 385 94 381 95 384 96 385 99 377 100 382 99 377 91 382 84 372 85 366 88 363 92 365 96 372 100 366 101 369 104 379 106 394 108 407 107 409 106 409 104 411 105 416 110 418 113 416 114 422 115 427 122 427 126 422 132 424 135 413 137 412 140 422 141 426 144 434 153 441 157 443 156 439 150 440 149 446 152 448 152 449 147 450 147 441 135 441 131 450 131 448 133 451 138 458 130 438 114 442 112 438 110 441 109 441 106 436 106 438 104 428 101 429 98 421 98 422 95 418 95 418 91ZM410 67 401 64 416 58 419 56 413 55 419 55 420 54 416 53 419 52 431 51 432 50 430 49 446 43 441 43 454 40 453 37 436 35 362 42 382 44 368 45 370 46 388 45 380 46 378 47 382 47 414 43 411 45 414 46 396 49 401 51 380 50 387 53 389 55 387 55 397 55 380 56 373 58 393 61 387 63 372 62 375 63 367 67 393 69 406 68ZM255 114 267 115 292 111 306 114 308 113 304 110 311 108 295 97 287 87 283 87 282 89 283 94 281 94 276 90 268 88 253 90 254 87 252 86 247 87 236 94 238 96 247 98 237 101 239 102 260 104 248 106 246 109ZM421 319 429 318 433 312 438 296 441 303 443 318 448 312 451 312 452 315 446 327 447 331 450 329 457 321 457 314 449 306 449 294 445 291 450 283 448 280 441 288ZM211 82 206 91 207 96 213 99 225 96 241 88 245 84 214 80 209 80ZM353 44 344 44 346 44 336 49 343 49 334 49 350 52 353 54 347 55 346 56 353 58 377 55 381 52 367 47ZM363 69 343 65 334 66 350 70 353 75 369 77 406 74 400 72 389 71 364 72 358 70 358 69ZM480 284 481 279 479 276 474 275 473 270 476 255 472 259 466 286 468 294 474 294 477 296 475 299 479 294 479 299 482 303 483 293 482 289 481 290 482 285 480 286ZM277 66 274 67 273 69 276 71 249 69 244 71 248 72 243 73 265 75 258 76 256 78 260 78 270 77 290 71 281 70ZM322 82 313 84 312 86 315 87 308 89 310 92 317 96 324 97 330 96 333 94 333 91 327 88 326 87 329 84 325 82 327 81ZM384 137 381 134 376 144 382 147 397 147 400 144 386 136ZM344 91 355 85 357 82 348 80 340 83 337 86 338 91ZM223 69 243 67 249 63 229 65 221 68ZM328 68 314 68 311 69 312 70 311 71 307 72 321 74 327 73ZM321 59 314 56 302 53 295 54ZM407 84 404 84 406 88 410 89 416 88 412 84ZM212 281 203 267 194 264 209 281ZM337 114 329 109 322 112ZM335 75 343 77 346 75 338 73 335 74ZM333 61 339 59 334 57 326 57Z"/>
+<path class="t k-na o-n" data-i="2" d="M330 456 331 280 217 280 217 296 217 291 215 288 211 287 210 292 214 308 212 308 211 322 212 370 214 381 218 386 221 387 219 389 220 397 224 410 230 419 242 430 252 429 265 436 272 438 278 438 283 435 287 435 291 437 299 450 302 451 310 449 324 463 330 464 328 460Z"/>
+<path class="t k-na o-n" data-i="3" d="M331 456 337 451 346 450 365 452 365 449 361 446 363 445 368 444 375 444 385 447 393 453 404 466 405 459 401 446 405 432 416 412 415 410 417 405 416 402 417 400 418 405 417 396 414 393 416 395 414 382 416 384 417 382 417 375 418 391 419 372 420 375 423 360 426 354 431 353 434 350 432 346 433 335 443 318 441 303 438 296 433 312 429 318 421 319 417 329 414 333 409 334 409 339 406 343 394 350 393 348 396 329 395 320 387 305 373 291 368 288 357 290 343 283 339 278 339 280 331 280Z"/>
+<path class="t k-na o-n" data-i="4" d="M354 512 371 516 381 525 381 528 393 537 401 540 406 539 408 535 409 535 412 541 413 535 395 531 390 526 392 509 386 506 367 505 374 485 371 483 364 484 359 487 356 492 350 495 340 494 334 490 329 482 328 475 330 464 321 461 310 449 302 451 299 450 291 437 287 435 283 435 278 438 272 438 265 436 252 429 242 430 254 455 252 456 266 467 274 476 275 475 271 468 259 455 253 444 252 438 254 436 258 438 272 460 288 475 293 481 295 488 304 495 331 505 343 504ZM395 479 403 480 411 484 414 487 413 488 420 488 419 485 405 477 398 476 388 480ZM429 497 437 495 437 493 426 490 427 493 423 495Z"/>
+<path class="t k-na o-n" data-i="5" d="M482 96 485 96 483 98 484 100 488 103 481 104 490 108 489 111 490 112 485 115 484 116 487 117 486 119 482 121 483 123 487 123 481 124 483 126 482 130 486 128 483 131 483 133 487 135 484 139 485 142 489 138 490 140 487 144 489 144 488 145 488 147 491 150 495 165 498 168 501 166 504 168 507 175 510 173 512 164 512 155 517 146 516 144 518 142 517 138 518 136 531 131 536 126 540 120 546 117 571 113 582 109 579 106 562 105 557 103 565 104 571 101 562 101 568 98 564 97 574 99 584 104 589 104 591 102 590 98 568 89 573 88 588 92 588 90 586 88 581 86 564 86 571 85 574 84 572 83 594 84 589 81 599 79 599 78 591 74 601 73 600 71 596 69 589 67 603 64 595 62 594 60 601 56 603 53 600 51 632 44 632 42 611 42 588 45 586 45 591 42 560 40 581 38 578 37 542 35 564 33 548 32 505 35 513 36 505 37 506 37 506 40 489 38 491 40 472 40 467 41 471 42 464 41 457 42 445 49 449 49 450 51 447 53 431 58 431 60 442 63 435 64 433 66 446 70 460 71 470 75 477 89 474 90 477 89 477 91 476 97 480 96 481 93Z"/>
+<path class="t k-sa o-n" data-i="6" d="M405 588 401 593 401 601 408 614 415 641 421 655 433 672 437 662 438 638 436 631 433 631 432 623 429 626 425 622 424 611 428 597 434 594 436 581 434 568 437 567 435 564 441 562 444 566 447 567 453 561 450 553 455 555 462 549 465 565 474 562 475 560 478 561 479 548 471 547 463 535 459 535 459 531 455 527 457 527 444 527 438 526 435 521 430 527 430 531 429 523 431 522 423 524 415 537 413 535 412 541 413 557 402 578 403 582 407 582Z"/>
+<path class="t k-sa o-n" data-i="7" d="M453 560 447 567 444 566 441 562 435 564 437 567 434 568 436 581 434 594 428 597 424 614 425 622 428 625 430 626 432 623 433 631 438 632 447 624 448 636 460 646 462 659 467 662 470 671 468 682 469 692 475 697 476 701 479 706 478 712 480 715 479 723 470 738 471 738 481 750 482 758 488 738 489 742 486 748 493 733 495 716 500 707 511 697 518 687 521 675 523 648 534 611 533 603 529 596 517 585 512 584 509 584 507 587 504 578 501 575 497 576 492 584 493 581 491 581 489 577 487 576 487 573 485 578 490 568 490 562 487 553 482 561 475 560 474 562 471 562 466 565 463 560 464 553 461 549 460 551 455 555 450 553ZM495 572 490 571 490 578 491 579 495 576Z"/>
+<path class="t k-sa o-n" data-i="8" d="M429 758 427 765 468 765 468 751 467 757 472 763 476 763 482 758 481 750 471 738 470 738 480 719 480 713 478 712 478 704 477 704 473 694 469 692 469 669 467 662 462 659 460 646 448 636 447 624 438 632 436 631 438 638 437 660 433 672Z"/>
+<path class="t k-sa o-n" data-i="9" d="M450 797 448 792 454 791 456 789 456 784 459 781 469 778 471 775 468 765 427 765 424 779 423 792 425 794 427 794 427 804 424 814 423 815 423 812 422 812 419 817 421 817 422 821 424 823 422 822 423 835 421 834 425 839 426 841 424 842 428 842 427 845 430 844 428 845 430 848 434 843 439 841 437 839 437 833 444 824 445 820 442 816 443 812 448 807 449 799 452 799ZM435 843 436 851 433 847 433 850 430 851 446 852 446 849 438 843Z"/>
+<path class="t k-eu o-n" data-i="10" d="M644 135 632 126 603 127 592 130 588 134 583 133 573 125 574 128 571 130 563 132 575 134 576 136 567 139 567 141 577 142 580 145 576 149 582 152 598 154 617 151 638 142Z"/>
+<path class="t k-eu o-n" data-i="11" d="M698 223 707 223 712 226 713 234 708 241 698 248 698 253 714 254 696 266 703 268 725 264 741 260 739 257 746 248 745 244 739 243 731 234 722 220 715 213 708 212 709 208 716 202 716 198 707 198 704 196 709 191 707 189 699 189 693 193 689 202 688 206 692 206 693 209 690 215 691 217 695 213 696 214 695 220ZM656 251 661 252 677 249 685 244 686 230 690 227 691 225 688 222 678 221 661 227 654 231 657 237 662 238 662 240 659 245 663 244Z"/>
+<path class="t k-eu o-n" data-i="12" d="M917 133 929 134 937 138 932 139 935 139 931 142 914 147 906 154 905 165 908 173 915 176 929 176 960 171 985 156 990 151 981 146 983 145 982 143 976 138 980 134 974 129 973 126 977 123 976 121 967 117 968 115 967 114 978 110 987 109 987 108 966 102 938 103 921 105 923 103 920 105 898 108 860 120 826 138 813 147 820 147 786 156 774 161 776 164 781 166 793 166 778 167 774 170 774 174 775 176 779 178 786 174 777 183 782 181 783 182 780 186 780 189 784 192 819 180 824 185 832 210 841 216 853 213 861 206 865 195 865 190 862 189 878 181 880 176 873 172 869 166 870 158 877 153 892 148 903 143 910 137ZM801 219 802 223 811 223 813 223 812 222 813 219 818 220 818 216 815 217 818 214 819 206 818 200 813 199 801 205 806 205 801 208 799 207ZM823 214 822 217 826 222 829 222 833 215 831 212Z"/>
+<path class="t k-eu o-n" data-i="13" d="M788 318 790 317 788 312 790 311 794 311 799 307 806 310 807 307 809 306 814 306 816 301 826 300 830 300 834 304 847 306 851 305 860 301 864 296 863 294 868 292 867 284 856 281 851 281 848 284 842 283 836 278 830 270 833 266 842 262 847 261 850 262 851 259 849 247 845 241 847 237 846 234 811 223 802 223 809 232 806 236 777 241 771 245 767 256 763 255 768 257 761 257 755 260 742 272 735 276 722 274 723 281 717 284 704 285 705 290 727 310 730 319 727 315 721 335 728 339 748 343 760 344 764 336 772 333 793 331 794 328 789 325Z"/>
+<path class="t k-eu o-n" data-i="14" d="M820 301 816 301 814 306 807 307 806 310 799 307 794 311 790 311 788 312 790 317 787 319 789 325 794 328 793 331 809 330 816 333 820 341 830 350 848 361 858 372 859 382 862 384 866 379 868 373 867 366 870 363 876 364 843 336 831 324 831 318 833 315 842 314 841 315 846 319 848 323 847 320 887 349 892 370 900 379 907 383 916 384 907 386 907 390 916 397 919 398 917 393 919 389 925 386 924 383 916 377 920 376 920 372 917 365 923 362 945 360 949 355 949 353 948 351 945 354 928 353 918 354 917 349 913 345 917 339 917 335 914 330 916 327 916 324 905 320 903 316 895 309 876 312 871 310 860 301 847 306 834 304 830 300ZM664 384 667 395 676 394 687 402 697 403 711 399 723 393 732 384 736 377 733 373 734 368 739 362 760 344 734 341 721 335 686 332 671 333 665 335 663 340 666 349ZM833 385 832 387 847 396 853 395 856 384ZM801 373 804 377 808 375 810 371 810 359 802 359 800 363Z"/>
+<path class="t k-eu o-n" data-i="15" d="M886 310 895 309 903 316 905 320 916 324 916 327 914 330 917 335 917 339 913 345 917 349 918 354 928 353 945 354 954 348 962 348 959 345 960 341 977 317 964 315 969 311 970 306 978 306 979 303 974 298 972 292 962 287 956 286 939 292 931 292 917 291 911 286 915 280 917 280 916 276 925 268 927 263 924 256 924 252 921 249 925 244 926 240 923 232 938 230 943 228 945 222 951 219 949 218 950 216 963 211 960 207 960 200 956 199 959 196 958 186 962 181 933 183 925 187 930 196 926 202 920 203 912 200 906 202 902 212 903 219 915 223 917 228 889 227 846 231 847 237 845 241 849 247 851 259 850 262 847 261 833 266 830 270 836 278 842 283 848 284 851 281 856 281 867 284 868 292 863 294 864 296 860 301 871 310 876 312Z"/>
+<path class="t k-eu o-n" data-i="16" d="M1018 323 1031 318 1033 315 1023 313 1051 299 1058 299 1055 304 1043 313 1045 322 1058 330 1061 335 1068 336 1074 342 1076 341 1084 354 1086 354 1088 349 1084 330 1085 318 1075 308 1072 301 1072 264 1064 223 1068 204 1075 196 1083 191 1088 183 1090 174 1089 163 1085 154 1062 140 1061 141 1046 139 1042 139 1047 143 1048 145 1046 146 1029 143 1023 140 1021 135 1014 131 998 125 1046 131 1059 131 1062 129 1064 123 1053 118 987 108 987 109 978 110 967 114 968 115 967 117 976 121 977 123 973 126 974 129 980 134 976 138 982 143 983 145 981 146 990 151 985 156 960 171 976 175 976 178 962 181 958 186 959 196 956 199 960 200 960 207 963 211 950 216 949 218 951 219 945 222 943 228 938 230 923 232 926 240 925 244 921 249 924 252 924 256 927 263 925 268 916 276 917 280 915 280 911 286 917 291 931 292 939 292 956 286 962 287 972 292 974 298 979 303 978 306 970 306 969 311 964 315 977 317 990 303 997 300 1000 302 1000 305 997 306 1011 309 1004 314 1004 318 1010 323ZM1075 369 1072 363 1072 356 1069 352 1059 357 1042 356 1020 350 993 353 962 362 948 371 953 378 953 382 949 383 960 392 963 396 959 397 992 403 1011 403 1025 398 1032 399 1031 406 1036 404 1038 399 1060 398 1065 395 1069 394 1069 393 1076 394 1074 375 1076 370ZM949 353 945 360 950 361 948 365 964 360 968 355 962 348 957 347 948 351ZM912 221 900 219 889 227 917 228 915 223Z"/>
+<path class="t k-af o-n" data-i="17" d="M660 464 666 463 666 459 732 480 757 489 762 493 777 491 828 474 847 478 857 475 927 491 927 489 934 489 936 487 936 459 934 448 937 436 914 429 901 432 890 441 869 441 824 425 816 420 815 416 819 412 821 407 821 399 816 395 759 399 738 403 717 411 695 408 682 412 668 424 660 435 656 447 633 460 624 468 614 483 614 485 615 484 635 482 634 479 640 472 640 467 646 464Z"/>
+<path class="t k-af o-n" data-i="18" d="M962 481 1039 481 1004 451 1012 455 1018 455 1022 450 1016 439 983 441 963 441 937 436 934 448 936 459 936 481Z"/>
+<path class="t k-af o-n" data-i="19" d="M621 516 616 517 616 520 624 522 624 526 640 540 675 552 756 544 766 544 779 550 787 552 802 551 808 553 811 555 811 561 810 566 812 568 805 572 807 578 828 598 835 595 837 596 833 598 832 602 830 602 856 603 865 606 870 612 875 615 887 613 891 609 904 610 909 616 911 627 916 632 927 631 930 633 939 633 943 636 950 637 954 635 973 645 976 645 978 643 976 638 970 638 967 635 967 620 974 617 986 616 975 603 974 595 970 584 976 578 978 569 989 561 986 559 987 556 979 552 962 552 943 541 925 534 922 529 917 526 912 519 910 518 916 510 920 507 925 506 927 502 927 491 857 475 847 478 828 474 777 491 762 493 757 489 732 480 666 459 666 463 646 464 640 467 640 472 634 479 635 482 615 484 614 485 617 487 618 492 617 506 613 509 613 511 617 515Z"/>
+<path class="t k-af o-n" data-i="20" d="M972 588 975 603 986 616 1005 622 1014 624 1019 627 1023 635 1039 635 1051 634 1060 630 1063 628 1059 612 1059 596 1072 569 1091 541 1096 523 1089 524 1089 530 1086 537 1073 532 1070 527 1071 523 1069 522 1071 518 1063 511 1055 497 1047 494 1043 490 1039 481 936 481 936 487 934 489 927 489 927 502 925 506 920 507 916 510 910 518 912 519 917 526 922 529 925 534 943 541 962 552 979 552 987 556 986 559 989 561 978 569 976 578 970 584Z"/>
+<path class="t k-af o-n" data-i="21" d="M1001 727 1005 720 1004 715 1022 706 1026 698 1022 686 1033 674 1058 662 1063 649 1063 628 1051 634 1039 635 1023 635 1019 627 1014 624 1005 622 986 616 974 617 969 618 966 623 967 635 970 638 976 638 978 640 978 643 976 645 973 645 954 635 950 637 943 636 939 633 930 633 927 631 916 632 911 627 909 616 904 610 891 609 887 613 875 615 870 612 865 606 856 603 832 604 839 628 838 643 826 666 863 729 873 742 877 750 878 758 882 762 889 763 910 761 944 757 971 748Z"/>
+<path class="t k-af o-n" data-i="22" d="M1089 669 1092 657 1093 657 1091 639 1078 660 1074 670 1075 677 1072 698 1075 710 1076 712 1082 709Z"/>
+<path class="t k-as o-n" data-i="23" d="M1184 121 1181 115 1176 114 1166 127 1160 130 1154 128 1158 128 1163 125 1167 119 1167 112 1164 102 1163 96 1165 89 1155 88 1147 97 1145 102 1146 110 1151 113 1152 115 1151 116 1132 110 1126 110 1122 116 1121 114 1104 117 1105 113 1080 126 1078 124 1081 120 1080 118 1074 116 1072 116 1074 117 1074 129 1072 132 1070 130 1062 134 1061 136 1062 140 1085 154 1088 158 1090 169 1089 179 1086 187 1071 199 1068 204 1064 223 1072 264 1072 301 1075 308 1085 318 1090 307 1088 305 1087 295 1082 288 1083 272 1084 268 1088 270 1090 262 1093 256 1097 254 1101 255 1107 264 1107 262 1111 264 1116 260 1123 265 1123 263 1126 263 1128 259 1125 250 1127 242 1130 240 1127 232 1137 229 1153 219 1156 219 1159 227 1162 229 1169 232 1169 236 1177 231 1177 224 1183 212 1182 205 1177 198 1159 183 1155 173 1155 168 1158 158 1166 152 1195 145 1206 137 1207 133 1207 125 1200 117 1179 108 1168 98 1171 105 1170 110 1173 113 1181 113 1184 116 1184 119 1188 122ZM1143 70 1151 67 1144 68 1128 70 1116 73 1108 80 1106 84 1111 85 1117 83 1124 76ZM1110 86 1104 86 1098 93 1102 97 1114 100 1111 96 1110 93 1112 86Z"/>
+<path class="t k-as o-n" data-i="24" d="M1172 94 1169 97 1169 100 1179 108 1200 117 1204 121 1208 129 1206 137 1199 142 1189 147 1171 150 1162 155 1158 158 1155 168 1155 173 1159 183 1177 198 1182 205 1183 212 1177 224 1177 231 1181 228 1181 233 1194 262 1196 259 1201 263 1205 261 1211 269 1216 265 1223 264 1229 265 1234 269 1243 263 1247 264 1253 271 1261 272 1264 268 1263 261 1265 252 1270 251 1279 259 1281 266 1282 268 1299 268 1309 278 1318 278 1323 276 1331 270 1335 269 1347 275 1350 274 1355 269 1362 249 1359 244 1361 240 1372 236 1378 237 1383 241 1388 250 1393 271 1403 279 1407 285 1408 290 1413 292 1426 289 1420 313 1417 318 1412 318 1410 320 1409 337 1407 343 1407 345 1423 336 1436 317 1435 268 1433 250 1429 235 1429 222 1435 206 1446 192 1447 183 1443 175 1438 172 1418 166 1407 160 1398 151 1396 144 1400 137 1412 130 1455 116 1463 111 1463 105 1456 96 1454 89 1448 91 1447 93 1449 96 1448 98 1443 99 1422 96 1415 97 1411 100 1406 100 1396 92 1400 93 1398 91 1399 88 1385 84 1377 84 1372 87 1331 86 1329 90 1327 84 1324 82 1317 81 1297 88 1301 84 1321 75 1322 70 1298 67 1300 66 1297 64 1284 62 1277 64 1275 66 1276 67 1267 68 1268 70 1219 75 1217 76 1221 83 1217 86 1218 87 1216 85 1219 83 1214 83 1202 84 1196 86 1197 89 1205 95 1207 99 1205 105 1204 102 1203 103 1205 98 1201 95 1185 92 1181 94 1181 96 1188 101 1180 99 1176 96 1174 90ZM1270 55 1268 54 1270 51 1268 50 1262 49 1248 52 1251 53ZM1278 53 1270 58 1274 59 1289 56ZM1438 74 1443 76 1452 76 1451 71 1440 73Z"/>
+<path class="t k-as o-n" data-i="25" d="M1456 89 1454 89 1456 96 1463 105 1463 111 1460 113 1412 130 1400 137 1396 144 1398 151 1407 160 1418 166 1438 172 1443 175 1447 183 1446 192 1435 206 1429 222 1429 235 1433 250 1435 268 1436 317 1445 298 1452 274 1454 250 1454 236 1450 231 1446 230 1438 234 1439 229 1436 232 1435 227 1430 224 1452 194 1471 184 1506 182 1504 179 1506 174 1511 165 1517 160 1523 159 1526 162 1526 168 1528 168 1534 164 1537 156 1543 155 1510 209 1509 230 1512 250 1514 256 1518 246 1521 240 1524 240 1525 237 1527 228 1531 225 1534 212 1536 211 1537 200 1536 196 1534 194 1537 180 1545 176 1558 176 1570 170 1583 158 1591 154 1595 155 1596 153 1594 146 1590 142 1581 140 1588 140 1587 139 1595 140 1600 136 1600 114 1593 111 1580 107 1569 107 1565 108 1566 111 1562 114 1556 110 1549 109 1539 109 1532 111 1530 113 1530 110 1530 114 1527 113 1524 105 1516 102 1503 102 1478 93 1471 95 1474 93 1473 92ZM1462 241 1460 227 1457 243 1457 295 1459 310 1462 308 1462 303 1460 289 1461 282 1463 280 1466 283ZM1459 70 1451 71 1452 76 1464 73 1466 72ZM1455 82 1452 83 1453 85 1462 85 1458 82Z"/>
+<path class="t k-as o-n" data-i="26" d="M1069 394 1060 398 1038 399 1036 404 1031 406 1032 415 1016 439 1023 450 1021 455 1055 476 1070 503 1073 515 1081 515 1113 495 1118 489 1122 483 1120 477 1112 468 1111 464 1103 472 1097 471 1096 465 1095 469 1088 454 1085 432 1079 421 1080 406 1077 402 1076 394 1071 393Z"/>
+<path class="t k-as o-n" data-i="27" d="M1125 467 1140 466 1145 468 1149 473 1159 469 1154 460 1156 457 1161 457 1165 453 1170 446 1175 433 1171 424 1170 416 1178 415 1182 411 1176 398 1173 395 1175 392 1174 384 1170 378 1169 372 1172 365 1180 362 1181 359 1188 354 1194 346 1191 342 1175 339 1171 337 1169 343 1161 342 1150 360 1149 357 1145 354 1143 339 1140 334 1129 332 1121 317 1117 316 1113 318 1111 328 1111 354 1104 346 1100 350 1101 354 1104 349 1105 349 1106 354 1106 358 1103 362 1102 370 1105 392 1098 397 1094 394 1089 382 1092 369 1092 361 1088 349 1086 354 1084 354 1078 343 1072 341 1068 336 1061 335 1066 344 1066 353 1070 353 1073 367 1076 370 1074 372 1074 386 1077 402 1080 406 1079 421 1085 432 1087 447 1091 447 1098 457 1102 460 1110 460 1119 466Z"/>
+<path class="t k-as o-n" data-i="28" d="M1145 354 1151 359 1154 352 1161 342 1169 343 1171 337 1175 339 1191 342 1194 346 1196 335 1195 324 1194 321 1198 317 1203 317 1205 302 1207 299 1210 301 1214 300 1215 292 1222 294 1224 286 1221 276 1224 264 1216 265 1211 269 1205 261 1201 263 1196 259 1194 262 1181 233 1181 228 1169 236 1169 232 1162 229 1159 227 1156 219 1153 219 1137 229 1127 232 1130 240 1127 242 1125 250 1128 259 1126 263 1123 263 1123 265 1116 260 1111 264 1107 262 1107 264 1104 258 1097 254 1093 256 1090 262 1088 270 1084 268 1083 275 1082 288 1087 295 1088 305 1090 307 1099 303 1102 305 1102 313 1100 318 1096 323 1095 329 1100 343 1100 350 1104 346 1111 354 1111 328 1113 318 1117 316 1121 317 1129 332 1140 334 1143 339Z"/>
+<path class="t k-as o-n" data-i="29" d="M1234 269 1224 264 1221 276 1224 283 1222 294 1231 292 1234 296 1235 317 1243 319 1251 325 1256 337 1262 342 1280 345 1287 350 1292 350 1296 347 1316 338 1321 330 1320 327 1321 321 1330 320 1340 313 1346 305 1358 302 1353 292 1350 291 1348 293 1341 292 1340 287 1343 272 1335 269 1331 270 1323 276 1318 278 1309 278 1299 268 1282 268 1281 266 1279 259 1270 251 1265 252 1263 261 1264 268 1261 272 1253 271 1247 264 1243 263Z"/>
+<path class="t k-as o-n" data-i="30" d="M1351 471 1356 466 1355 465 1365 452 1366 448 1362 447 1361 445 1365 443 1365 440 1359 434 1366 434 1358 419 1359 409 1367 398 1367 392 1359 394 1353 390 1350 382 1352 373 1365 359 1368 361 1368 366 1365 375 1368 376 1379 367 1383 376 1383 381 1381 383 1382 386 1389 388 1389 411 1392 415 1398 411 1400 402 1394 372 1397 363 1407 345 1410 320 1412 318 1417 318 1426 292 1426 289 1413 292 1408 290 1407 285 1403 279 1393 271 1388 250 1383 241 1378 237 1372 236 1361 240 1360 243 1362 249 1355 269 1350 274 1347 275 1343 272 1340 287 1341 292 1348 293 1350 291 1353 292 1358 302 1346 305 1340 313 1330 320 1321 321 1320 327 1321 330 1316 338 1296 347 1292 350 1287 350 1280 345 1272 342 1262 342 1256 337 1251 325 1243 319 1235 317 1235 302 1231 292 1223 294 1215 292 1214 300 1210 301 1207 299 1205 302 1203 317 1198 317 1194 321 1195 324 1196 335 1194 346 1188 354 1181 359 1180 362 1172 365 1169 372 1170 378 1174 384 1175 392 1173 395 1176 398 1179 405 1185 409 1189 417 1190 427 1188 432 1188 436 1197 447 1200 446 1219 457 1227 456 1228 459 1231 456 1241 457 1251 451 1256 450 1257 454 1262 454 1266 459 1266 464 1261 472 1266 473 1268 480 1276 484 1277 479 1280 478 1285 478 1293 476 1298 478 1299 481 1310 483 1314 486 1314 484 1318 482 1329 480 1330 477 1331 478 1340 477ZM1311 495 1317 489 1309 491 1308 493ZM1363 478 1365 470 1364 469 1360 476 1363 480Z"/>
+<path class="t k-as o-n" data-i="31" d="M1155 462 1159 469 1149 473 1157 477 1153 479 1155 484 1161 484 1164 479 1166 480 1168 498 1172 512 1180 529 1186 535 1191 530 1193 523 1194 512 1201 501 1221 485 1224 479 1225 482 1232 481 1234 476 1241 485 1246 472 1247 473 1249 470 1253 461 1259 459 1260 455 1257 454 1256 450 1251 451 1241 457 1231 456 1228 459 1227 456 1219 457 1200 446 1197 447 1188 436 1188 432 1190 427 1189 418 1185 409 1178 415 1170 416 1171 424 1175 433 1173 439 1170 446 1165 453 1161 457 1157 456 1154 459 1153 461ZM1196 545 1200 542 1200 538 1194 530 1193 539Z"/>
+<path class="t k-as o-n" data-i="32" d="M1285 559 1279 545 1274 542 1271 538 1269 531 1269 525 1271 518 1274 517 1288 528 1290 533 1291 534 1293 531 1296 531 1296 529 1299 527 1306 524 1309 519 1308 511 1304 504 1296 497 1296 490 1304 483 1299 481 1298 478 1293 476 1285 478 1280 478 1277 479 1277 484 1271 482 1268 480 1266 473 1261 472 1266 464 1266 460 1261 454 1259 459 1253 461 1241 484 1246 490 1249 505 1252 506 1259 500 1261 502 1266 538 1271 544 1275 555 1279 560 1284 563ZM1312 564 1317 566 1323 564 1332 564 1338 555 1342 553 1347 553 1353 550 1353 548 1347 545 1346 543 1344 544 1336 550 1337 552 1336 550 1333 553 1331 551 1323 557 1319 563 1311 562ZM1362 497 1359 502 1359 508 1377 518 1376 515 1366 511 1365 509 1370 499 1369 496 1364 494ZM1385 532 1384 531 1376 537 1375 535 1373 536 1369 540 1373 539 1383 546 1384 542 1387 543 1388 541Z"/>
+<path class="t k-as o-n" data-i="33" d="M1424 416 1427 416 1426 417 1427 416 1429 421 1432 420 1434 415 1439 412 1448 411 1453 403 1457 368 1455 354 1446 384 1441 393 1437 392 1434 396 1432 405 1428 408 1421 408 1415 411 1411 417 1413 418 1422 415ZM1454 338 1450 345 1451 352 1454 348 1452 344 1460 347 1465 345 1471 333 1471 328 1469 326 1464 328 1458 319 1456 321ZM1407 437 1409 437 1412 430 1413 426 1410 422 1403 426 1406 427ZM1419 418 1415 423 1416 424 1421 425 1424 423 1424 417Z"/>
+<path class="t k-oc o-n" data-i="34" d="M1338 555 1332 564 1323 564 1317 566 1312 564 1311 562 1309 567 1310 577 1313 582 1319 587 1328 588 1333 589 1334 592 1340 589 1347 570 1350 566 1353 566 1346 555 1347 553 1342 553ZM1260 549 1254 548 1258 556 1280 591 1290 603 1292 603 1294 591 1293 587 1290 585 1288 580 1284 569 1282 569 1276 564ZM1364 566 1358 570 1355 580 1354 589 1358 601 1360 601 1363 588 1367 596 1370 595 1366 584 1367 579 1372 576 1365 577 1361 575 1360 571 1365 568 1381 566 1382 564 1378 566ZM1323 616 1331 616 1327 611 1319 607 1301 603 1294 607 1302 611ZM1395 589 1405 591 1407 590 1403 586 1398 586ZM1377 622 1376 626 1377 626 1389 618ZM1361 618 1359 619 1365 619 1371 618 1372 616ZM1296 586 1298 586 1298 585 1295 579 1292 581ZM1347 620 1354 618 1347 616 1344 619Z"/>
+<path class="t k-oc o-n" data-i="35" d="M1479 608 1479 606 1485 607 1493 616 1497 619 1503 620 1502 616 1495 608 1492 602 1493 599 1487 592 1469 578 1459 573 1452 574 1446 579 1442 578 1436 567 1429 566 1425 569 1427 572 1437 575 1434 578 1430 578 1429 580 1432 584 1434 584 1436 581 1441 583 1449 588 1459 600 1461 605 1460 607 1466 609 1469 614 1475 613 1477 612 1475 609ZM1498 595 1506 597 1510 592 1510 587 1506 592Z"/>
+<path class="t k-oc o-n" data-i="36" d="M1420 750 1423 752 1423 634 1418 633 1414 634 1416 636 1410 639 1406 643 1401 655 1397 655 1391 648 1388 648 1381 654 1380 660 1376 661 1375 666 1371 662 1370 664 1365 676 1355 682 1339 689 1331 695 1329 709 1331 714 1331 716 1329 716 1336 739 1338 750 1337 757 1339 762 1346 764 1364 760 1394 750 1413 747Z"/>
+<path class="t k-oc o-n" data-i="37" d="M1499 738 1499 722 1495 707 1487 691 1481 681 1476 678 1468 652 1466 651 1464 647 1460 631 1454 659 1447 664 1435 657 1430 649 1433 641 1429 636 1423 634 1423 752 1428 761 1433 761 1440 753 1437 766 1440 764 1441 762 1442 766 1445 767 1451 776 1457 780 1461 781 1467 779 1473 782 1477 781 1484 778 1490 769 1496 754Z"/>
+</g>
+<g class="marks">
+<g class="m o-n" data-i="0" transform="translate(102.9 133.7)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="1" transform="translate(264.3 202.2)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="2" transform="translate(270.0 348.8)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="3" transform="translate(372.9 400.7)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="4" transform="translate(310.9 476.9)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="5" transform="translate(524.0 77.2)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="6" transform="translate(430.5 548.2)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="7" transform="translate(489.6 620.7)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="8" transform="translate(454.1 717.4)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="9" transform="translate(440.2 780.0)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="10" transform="translate(601.9 140.4)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="11" transform="translate(724.3 245.8)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="12" transform="translate(842.6 162.0)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="13" transform="translate(797.2 273.8)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="14" transform="translate(889.3 329.8)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="15" transform="translate(887.2 258.9)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="16" transform="translate(1010.0 243.3)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="17" transform="translate(776.2 443.1)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="18" transform="translate(958.0 460.1)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="19" transform="translate(865.0 549.0)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="20" transform="translate(1023.6 531.5)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="21" transform="translate(919.3 695.7)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="22" transform="translate(1080.9 672.3)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="23" transform="translate(1124.0 193.1)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="24" transform="translate(1305.0 173.3)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="25" transform="translate(1480.0 145.9)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="26" transform="translate(1052.2 437.5)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="27" transform="translate(1130.1 423.6)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="28" transform="translate(1160.3 290.5)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="29" transform="translate(1284.5 305.5)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="30" transform="translate(1298.0 407.4)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="31" transform="translate(1191.3 474.6)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="32" transform="translate(1279.7 499.3)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="33" transform="translate(1443.8 402.0)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="34" transform="translate(1332.8 576.5)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="35" transform="translate(1470.5 595.5)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="36" transform="translate(1382.6 711.4)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+<g class="m o-n" data-i="37" transform="translate(1461.6 721.4)" role="button" tabindex="-1"><g class="p"><circle class="b" r="25"/><text class="n">2</text></g></g>
+</g>
+<g class="legend" transform="translate(40 516)" aria-hidden="true"><rect class="card" width="336" height="338" rx="18"/><text class="lt" x="20" y="42" data-en="Continent bonus">Kontinent-Bonus</text><text class="ls" x="20" y="70" data-en="every 5th tick">jeden 5. Takt</text><rect class="sw k-na" x="20" y="89" width="26" height="26" rx="6"/><text class="lr" x="58" y="111" data-en="North America">Nordamerika</text><text class="lv" x="316" y="111">+4</text><rect class="sw k-sa" x="20" y="130" width="26" height="26" rx="6"/><text class="lr" x="58" y="152" data-en="South America">Südamerika</text><text class="lv" x="316" y="152">+3</text><rect class="sw k-eu" x="20" y="171" width="26" height="26" rx="6"/><text class="lr" x="58" y="193" data-en="Europe">Europa</text><text class="lv" x="316" y="193">+5</text><rect class="sw k-af" x="20" y="212" width="26" height="26" rx="6"/><text class="lr" x="58" y="234" data-en="Africa">Afrika</text><text class="lv" x="316" y="234">+5</text><rect class="sw k-as" x="20" y="253" width="26" height="26" rx="6"/><text class="lr" x="58" y="275" data-en="Asia">Asien</text><text class="lv" x="316" y="275">+8</text><rect class="sw k-oc" x="20" y="294" width="26" height="26" rx="6"/><text class="lr" x="58" y="316" data-en="Oceania">Ozeanien</text><text class="lv" x="316" y="316">+2</text></g>
+<g class="fx"></g>
+</svg>
+<!-- board:end -->
+            </div>
+            <div class="tick" aria-hidden="true"></div>
+            <span class="swipe" id="swipe" aria-hidden="true" data-en="Swipe for the whole world">Wischen für die ganze Welt</span>
+            <div class="end" id="end" hidden>
+              <div class="end-card">
+                <h3 id="end-title"></h3>
+                <p class="end-what" id="end-text"></p>
+                <p data-en="The app has eight maps, real opponents and ranked play.">In der App: acht Karten, echte Gegner und Ranglisten.</p>
+                <button class="btn btn-ink" type="button" id="again" data-en="Play again">Nochmal</button>
+              </div>
+            </div>
+          </div>
+          <p class="hint" id="hint" aria-live="polite">Tippe auf ein Gebiet: Dort startest du.</p>
         </div>
+        <p class="game-foot" data-en="Speed round with the real rules: troops grow every tick, whole continents pay a bonus. Simplified: tap only the target, troops march to the front on their own.">Blitzrunde nach den echten Regeln: Truppen wachsen jeden Takt, ganze Kontinente zahlen Bonus. Vereinfacht: Du tippst nur das Ziel, Truppen rücken von selbst an die Front.</p>
       </div>
-    </section>
-
-    <section class="closing">
-      <div class="wrap">
-        <img class="icon" src="/img/icon.png" width="180" height="180" alt="">
-        <h2>Ready to take the map?</h2>
-        <div class="badges">
-          <a href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-en.svg" width="144" height="48" alt="Download on the App Store"></a>
-          <a href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-en.png" width="161" height="48" alt="Get it on Google Play"></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap">
-      <nav aria-label="Legal">
-        <a href="/support.html#en">Support</a>
-        <a href="/privacy.html#en">Privacy policy</a>
-        <a href="/terms.html#en">Terms of use</a>
-        <a href="/imprint.html#en">Legal notice</a>
-      </nav>
-      <p>Strad.io is a game by TORCHTECHNOLOGY&nbsp;LTD.</p>
-      <p class="marks">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
     </div>
-  </footer>
+  </section>
 
-  <div class="getbar">
-    <img class="mini" src="/img/icon.png" width="180" height="180" alt="">
-    <a href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-en.svg" width="120" height="40" alt="Download on the App Store"></a>
-    <a href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-en.png" width="134" height="40" alt="Get it on Google Play"></a>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-set"><span><span data-en="Real time">Echtzeit</span><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><span data-en="1v1 duels">Duelle 1 gegen 1</span><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><span data-en="Four-player battle royale">Battle Royale zu viert</span><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><span data-en="Private rooms">Privater Raum</span><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><span data-en="Offline vs bots">Offline gegen Bots</span><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><span data-en="Eight maps">Acht Karten</span><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><span data-en="Season rankings">Saison-Rangliste</span><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><span data-en="Player pass">Spielerpass</span><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div><div class="ticker-set"><span><span data-en="Real time">Echtzeit</span><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><span data-en="1v1 duels">Duelle 1 gegen 1</span><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><span data-en="Four-player battle royale">Battle Royale zu viert</span><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><span data-en="Private rooms">Privater Raum</span><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><span data-en="Offline vs bots">Offline gegen Bots</span><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><span data-en="Eight maps">Acht Karten</span><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><span data-en="Season rankings">Saison-Rangliste</span><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span><span data-en="Player pass">Spielerpass</span><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+    </div>
   </div>
+
+  <section class="section" id="so-gehts">
+    <div class="wrap center">
+      <p class="tag gold" data-en="How to play">So geht's</p>
+      <h2 data-en="Three steps to victory.">Drei Schritte zum Sieg.</h2>
+      <ol class="steps plain reveal">
+        <li class="step"><span class="num">1</span><h3 data-en="Pick your start">Startgebiet wählen</h3><p data-en="Tap a free territory on the map.">Tippe auf ein freies Gebiet auf der Karte.</p></li>
+        <li class="step"><span class="num">2</span><h3 data-en="Build your army">Truppen sammeln</h3><p data-en="Every territory you hold grows on each tick, all by itself.">Jedes deiner Gebiete wächst im Takt, ganz von selbst.</p></li>
+        <li class="step"><span class="num">3</span><h3 data-en="Conquer">Erobern</h3><p data-en="Tap a neighboring territory. The bigger army has the better odds.">Tippe auf ein Nachbargebiet. Wer mehr Truppen schickt, hat die besseren Chancen.</p></li>
+      </ol>
+      <p class="note" data-en="<strong>No turns, no waiting.</strong> Everyone plays at the same time."><strong>Keine Runden, kein Warten.</strong> Alle spielen gleichzeitig.</p>
+    </div>
+  </section>
+
+  <section class="section soft" id="modi">
+    <div class="wrap">
+      <div class="center">
+        <p class="tag" data-en="Game modes">Spielmodi</p>
+        <h2 data-en="Play your way.">Spiel, wie du willst.</h2>
+        <p class="sub" data-en="Solo, with friends or against the best.">Allein, mit Freunden oder gegen die Besten.</p>
+      </div>
+      <ul class="cards plain reveal">
+        <li><div class="card"><span class="chip c-azure">Offline</span><h3 data-en="Against bots">Gegen Bots</h3><p data-en="A quick duel without internet. You choose the map, the pace and the victory goal.">Ein schnelles Duell ohne Internet. Karte, Tempo und Siegziel bestimmst du.</p></div></li>
+        <li><div class="card"><span class="chip c-lime" data-en="Friends">Freunde</span><h3 data-en="Private room">Privater Raum</h3><p data-en="Up to four players. Share the code, everyone’s ready, go.">Bis zu vier Spieler. Code teilen, alle bereit, los geht's.</p></div></li>
+        <li><div class="card"><span class="chip c-rose" data-en="Ranked">Rangliste</span><h3 data-en="Duel">Duell</h3><p data-en="One on one, with its own season rating.">Eins gegen eins, mit eigener Saisonwertung.</p></div></li>
+        <li><div class="card"><span class="chip c-violet" data-en="Ranked">Rangliste</span><h3>Battle Royale</h3><p data-en="Four players, one map, one winner.">Vier Spieler, eine Karte, ein Sieger.</p></div></li>
+        <li><div class="card"><span class="chip c-amber" data-en="New here?">Neu hier?</span><h3>Tutorial</h3><p data-en="The practice island walks you through it, step by step.">Die Übungsinsel zeigt dir Schritt für Schritt, wie es geht.</p></div></li>
+        <li><div class="card"><span class="chip c-ember" data-en="Player pass">Spielerpass</span><h3 data-en="Levels and rewards">Level und Belohnungen</h3><p data-en="Level up, unlock new maps and collect profile pictures.">Steig auf, schalte neue Karten frei und sammle Profilbilder.</p></div></li>
+      </ul>
+
+      <div class="screens center">
+        <p class="tag" data-en="From the app">Aus der App</p>
+        <div class="strip" tabindex="0" aria-label="Bilder aus der App" data-en-aria="Screens from the app">
+          <ul class="plain">
+            <li><img src="/img/de-1.webp" data-en-src="/img/en-1.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Erobere die Welt. Eine laufende Partie auf der Weltkarte, du hältst 6 von 38 Gebieten." data-en-alt="Conquer the world. A live match on the Classic World map, you hold 6 of 38 territories."></li>
+            <li><img src="/img/de-2.webp" data-en-src="/img/en-2.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Hol dir die Krone. Die Rangliste mit Duellen, Partien zu viert und der Wertung Gold." data-en-alt="Go for the crown. The ranked screen with 1v1 duels, four-player battles and a Gold rating."></li>
+            <li><img src="/img/de-3.webp" data-en-src="/img/en-3.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Spiel mit Freunden. Ein privater Raum mit Code zum Teilen." data-en-alt="Play with friends. A private room with a code to share."></li>
+            <li><img src="/img/de-4.webp" data-en-src="/img/en-4.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Wähle dein Schlachtfeld. Die Kartenauswahl mit Spieltempo und Siegziel." data-en-alt="Choose your battlefield. The map picker with match pace and victory goal."></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gold" id="rangliste">
+    <div class="wrap split">
+      <div>
+        <p class="tag" data-en="Ranked">Rangliste</p>
+        <h2 data-en="Claim the crown.">Hol dir die Krone.</h2>
+        <p class="sub" data-en="Duel or battle royale: each format has its own season rating and leaderboard. If nobody turns up, bots take the free seats after a short wait, matched to your rating.">Duell oder Battle Royale: Jedes Format hat eine eigene Saisonwertung und Bestenliste. Findet sich niemand, besetzen Bots nach kurzer Wartezeit die freien Plätze, passend zu eurer Wertung.</p>
+        <ul class="checks plain">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-en="A rating for each format">Eigene Wertung je Format</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-en="A leaderboard every season">Bestenliste je Saison</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-en="Bots fill empty seats">Bots füllen freie Plätze</span></li>
+        </ul>
+      </div>
+      <div class="ladder reveal">
+        <svg class="crown" viewBox="0 0 80 66" aria-hidden="true"><use href="#i-crown"/></svg>
+        <h3 data-en="Six leagues">Sechs Ligen</h3>
+        <p data-en="From Bronze to Master.">Von Bronze bis Meister.</p>
+        <ol class="tiers plain" reversed>
+          <li><span data-en="Master">Meister</span><span>6</span></li>
+          <li><span data-en="Diamond">Diamant</span><span>5</span></li>
+          <li><span data-en="Platinum">Platin</span><span>4</span></li>
+          <li><span>Gold</span><span>3</span></li>
+          <li><span data-en="Silver">Silber</span><span>2</span></li>
+          <li><span>Bronze</span><span>1</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="karten">
+    <div class="wrap">
+      <div class="center">
+        <p class="tag gold" data-en="Eight maps">Acht Karten</p>
+        <h2 data-en="Choose your battlefield.">Wähle dein Schlachtfeld.</h2>
+        <p class="sub" data-en="Three maps are open from the start. You unlock five more as you level up.">Drei Karten sind sofort offen, fünf weitere schaltest du mit deinem Level frei.</p>
+      </div>
+      <ul class="cards maps plain reveal">
+        <li><div class="card"><div class="row"><h3 data-en="Classic World">Klassische Welt</h3><span class="chip c-azure" data-en="Open">Sofort</span></div><p data-en="A connected world. Cross the Pacific in either direction.">Eine vernetzte Welt. Über den Pazifik in beide Richtungen.</p></div></li>
+        <li><div class="card"><div class="row"><h3 data-en="Twin Reefs">Zwillingsriffe</h3><span class="chip c-lime" data-en="Open">Sofort</span></div><p data-en="A fair duel. Every move in view.">Ein faires Duell. Jeder Zug im Blick.</p></div></li>
+        <li><div class="card"><div class="row"><h3 data-en="Highlands">Hochland</h3><span class="chip c-rose" data-en="Open">Sofort</span></div><p data-en="Hold the passes between three ridges.">Halte die Pässe zwischen drei Höhenzügen.</p></div></li>
+        <li><div class="card"><div class="row"><h3 data-en="Three Straits">Meerengen</h3><span class="chip" data-en="Level 2">Ab Level 2</span></div><p data-en="Two shores, three crossings.">Zwei Küsten, drei Übergänge.</p></div></li>
+        <li><div class="card"><div class="row"><h3 data-en="River Delta">Flussdelta</h3><span class="chip" data-en="Level 3">Ab Level 3</span></div><p data-en="Four islands around a forked river.">Vier Inseln an einem verzweigten Fluss.</p></div></li>
+        <li><div class="card"><div class="row"><h3 data-en="South America">Südamerika</h3><span class="chip" data-en="Level 4">Ab Level 4</span></div><p data-en="A race from the Amazon to Patagonia.">Ein Wettlauf vom Amazonas bis nach Patagonien.</p></div></li>
+        <li><div class="card"><div class="row"><h3 data-en="Africa">Afrika</h3><span class="chip" data-en="Level 5">Ab Level 5</span></div><p data-en="Wide frontiers. Room to expand.">Weite Grenzen. Viel Raum zum Wachsen.</p></div></li>
+        <li><div class="card"><div class="row"><h3 data-en="Shatter Isles">Splitterinseln</h3><span class="chip" data-en="Level 6">Ab Level 6</span></div><p data-en="Three islands. Fight for the crossings.">Drei Inseln. Kämpf um die Übergänge.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section soft" id="fragen">
+    <div class="wrap">
+      <div class="center">
+        <p class="tag" data-en="FAQ">Fragen</p>
+        <h2 data-en="Good to know.">Gut zu wissen.</h2>
+      </div>
+      <div class="faq">
+        <details><summary><span data-en="Does Strad.io cost anything?">Kostet Strad.io etwas?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary><p data-en="No. The game is free, with no ads and no in-app purchases. You earn coins and rewards by playing.">Nein. Das Spiel ist kostenlos, ohne Werbung und ohne Käufe in der App. Coins und Belohnungen erspielst du.</p></details>
+        <details><summary><span data-en="Do I need an account?">Brauche ich ein Konto?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary><p data-en="No. You can start right away as a guest and turn the guest account into a full account with your email address later.">Nein. Du startest sofort als Gast und kannst daraus später mit deiner E-Mail-Adresse ein festes Konto machen.</p></details>
+        <details><summary><span data-en="Can I play offline?">Kann ich offline spielen?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary><p data-en="Yes. Matches against bots and the tutorial run without internet. They don’t count towards ranked or your level.">Ja. Partien gegen Bots und das Tutorial laufen ohne Internet. Sie zählen nicht für Rangliste und Level.</p></details>
+        <details><summary><span data-en="How many people can play?">Wie viele spielen mit?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary><p data-en="Two to four. Duels are one on one, battle royale and private rooms take up to four players.">Zwei bis vier. Duelle zu zweit, Battle Royale und private Räume mit bis zu vier Spielern.</p></details>
+        <details><summary><span data-en="How do I delete my account?">Wie lösche ich mein Konto?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary><p data-en='In the player pass, choose “Delete account”. Without access to the app, <a href="/support.html#en">support</a> will help.'>Im Spielerpass unter „Konto löschen“. Ohne Zugriff auf die App hilft dir der <a href="/support.html#de">Support</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="laden">
+    <div class="wrap">
+      <h2 data-en="Who will rule the world?">Wer erobert die Welt?</h2>
+      <p class="sub" data-en="Get Strad.io and challenge your friends.">Lade Strad.io und fordere deine Freunde heraus.</p>
+      <div class="badges">
+        <a class="only-ios" href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-de.svg" data-en-src="/img/app-store-en.svg" width="144" height="48" alt="Laden im App Store" data-en-alt="Download on the App Store"></a>
+        <a class="only-android" href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-de.png" data-en-src="/img/google-play-en.png" width="161" height="48" alt="Jetzt bei Google Play" data-en-alt="Get it on Google Play"></a>
+      </div>
+      <p class="news"><strong data-en="New in version 1.2.1">Neu in Version 1.2.1</strong><span data-en="Getting into a match is now clearer: three steps show where you are, and a large clock counts down your start pick.">Der Weg in eine Partie ist jetzt klarer: Drei Schritte zeigen, wo du stehst, und eine große Uhr zählt die Startwahl herunter.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="logo" href="/"><img src="/img/icon.png" width="180" height="180" alt=""><span class="logo-word">Strad.io</span></a>
+      <nav aria-label="Rechtliches" data-en-aria="Legal">
+        <a href="/support.html#de" data-legal="support">Support</a>
+        <a href="/privacy.html#de" data-legal="privacy" data-en="Privacy policy">Datenschutz</a>
+        <a href="/terms.html#de" data-legal="terms" data-en="Terms of use">Nutzungsbedingungen</a>
+        <a href="/imprint.html#de" data-legal="imprint" data-en="Legal notice">Impressum</a>
+      </nav>
+    </div>
+    <p data-en="Strad.io is a game by TORCHTECHNOLOGY&nbsp;LTD.">Strad.io ist ein Spiel der TORCHTECHNOLOGY&nbsp;LTD.</p>
+    <p class="marks" data-en="Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.">Apple und das Apple-Logo sind Marken der Apple Inc., die in den USA und weiteren Ländern eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Google Play und das Google Play-Logo sind Marken der Google LLC.</p>
+  </div>
+</footer>
+
+<div class="getbar">
+  <img class="mini" src="/img/icon.png" width="180" height="180" alt="">
+  <a class="only-ios" href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-de.svg" data-en-src="/img/app-store-en.svg" width="132" height="44" alt="Laden im App Store" data-en-alt="Download on the App Store"></a>
+  <a class="only-android" href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-de.png" data-en-src="/img/google-play-en.png" width="147" height="44" alt="Jetzt bei Google Play" data-en-alt="Get it on Google Play"></a>
 </div>
 
-<div id="de" lang="de">
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <img class="icon" src="/img/icon.png" width="180" height="180" alt="">
-        <p class="kicker">Echtzeit-Strategie für iPhone und Android</p>
-        <h1>Strad.io: Weltherrschaft</h1>
-        <p class="lead">Tippe zum Angriff und erobere die Karte. Spiel offline, lade Freunde in einen privaten Raum ein oder steig in der Rangliste auf.</p>
-        <div class="badges">
-          <a href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-de.svg" width="144" height="48" alt="Laden im App Store"></a>
-          <a href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-de.png" width="161" height="48" alt="Jetzt bei Google Play"></a>
-        </div>
-      </div>
-      <div class="strip" tabindex="0" role="region" aria-label="Bildschirmfotos">
-        <ul>
-          <li><img src="/img/de-1.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Erobere die Welt. Eine laufende Partie auf der Weltkarte, du hältst 6 von 38 Gebieten."></li>
-          <li><img src="/img/de-2.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Hol dir die Krone. Die Rangliste mit Duellen, Partien zu viert und der Wertung Gold."></li>
-          <li><img src="/img/de-3.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Spiel mit Freunden. Ein privater Raum mit Code zum Teilen."></li>
-          <li><img src="/img/de-4.webp" width="540" height="1173" loading="lazy" decoding="async" alt="Wähle dein Schlachtfeld. Die Kartenauswahl mit Spieltempo und Siegziel."></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="about">
-      <div class="wrap">
-        <p class="kicker">Über das Spiel</p>
-        <h2>Sammle Truppen. Erobere die Karte.</h2>
-        <p>Strad.io ist ein Strategiespiel in Echtzeit. Tippe auf ein Nachbargebiet, um anzugreifen, verlege Truppen durch eigene Gebiete und bau deine Armee mit laufender Verstärkung aus.</p>
-        <ul class="features">
-          <li><h3>Spiel in deinem Tempo</h3><p>Starte ein kurzes Offline-Duell oder stell deine Partie selbst ein: Karte, Tempo, Siegziel und auf Wunsch ein Zeitlimit von fünf oder zehn Minuten.</p></li>
-          <li><h3>Lade Freunde ein</h3><p>Erstelle einen privaten Raum für bis zu vier Spieler, teile den Code und leg los, sobald alle bereit sind.</p></li>
-          <li><h3>Steig in der Rangliste auf</h3><p>Miss dich in Duellen oder Partien zu viert, jedes Format mit eigener Saisonwertung und Bestenliste. Nach kurzer Wartezeit können Bots freie Plätze besetzen.</p></li>
-          <li><h3>Meistere alle acht Karten</h3><p>Lerne im Tutorial die Grundlagen und löse dann auf jeder Karte eine taktische Aufgabe, um neue Motive für deinen Spielerpass freizuschalten.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="news">
-      <div class="wrap">
-        <div class="card">
-          <h2>Neu in dieser Version</h2>
-          <p class="version">Aktuelle Version 1.2.1</p>
-          <p>Der Weg in eine Partie ist jetzt klarer. Drei Schritte zeigen dir, wo du gerade stehst, und bei der Startwahl siehst du an einer großen Uhr, wie viel Zeit noch bleibt.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="closing">
-      <div class="wrap">
-        <img class="icon" src="/img/icon.png" width="180" height="180" alt="">
-        <h2>Bereit für deine erste Partie?</h2>
-        <div class="badges">
-          <a href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-de.svg" width="144" height="48" alt="Laden im App Store"></a>
-          <a href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-de.png" width="161" height="48" alt="Jetzt bei Google Play"></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap">
-      <nav aria-label="Rechtliches">
-        <a href="/support.html#de">Support</a>
-        <a href="/privacy.html#de">Datenschutz</a>
-        <a href="/terms.html#de">Nutzungsbedingungen</a>
-        <a href="/imprint.html#de">Impressum</a>
-      </nav>
-      <p>Strad.io ist ein Spiel der TORCHTECHNOLOGY&nbsp;LTD.</p>
-      <p class="marks">Apple und das Apple-Logo sind Marken der Apple Inc., die in den USA und weiteren Ländern eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Google Play und das Google Play-Logo sind Marken der Google LLC.</p>
-    </div>
-  </footer>
-
-  <div class="getbar">
-    <img class="mini" src="/img/icon.png" width="180" height="180" alt="">
-    <a href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-de.svg" width="120" height="40" alt="Laden im App Store"></a>
-    <a href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-de.png" width="134" height="40" alt="Jetzt bei Google Play"></a>
-  </div>
-</div>
-
-<script>
-(function () {
-  var d = document.documentElement;
-  var titles = {
-    en: "Strad.io: Territory War – real-time strategy for iPhone and Android",
-    de: "Strad.io: Weltherrschaft – Echtzeit-Strategie für iPhone und Android"
-  };
-  var links = document.querySelectorAll("[data-set-lang]");
-  function show(l) {
-    d.dataset.lang = l;
-    d.lang = l;
-    document.title = titles[l];
-    for (var i = 0; i < links.length; i++) {
-      if (links[i].dataset.setLang === l) links[i].setAttribute("aria-current", "true");
-      else links[i].removeAttribute("aria-current");
-    }
-  }
-  show(d.dataset.lang === "de" ? "de" : "en");
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener("click", function (e) {
-      e.preventDefault();
-      show(this.dataset.setLang);
-      history.replaceState(null, "", "#" + this.dataset.setLang);
-    });
-  }
-  addEventListener("hashchange", function () {
-    var h = location.hash.slice(1);
-    if (h === "de" || h === "en") show(h);
-  });
-
-  // Phones: the download bar shows while no badge row is on screen.
-  if (!("IntersectionObserver" in window)) return;
-  var onScreen = new Set();
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target);
-    });
-    d.classList.toggle("bar-on", onScreen.size === 0);
-  });
-  document.querySelectorAll(".badges").forEach(function (b) { io.observe(b); });
-})();
-</script>
+<script src="/world-data.js"></script>
+<script src="/world.js"></script>
+<script src="/home.js"></script>
 </body>
 </html>
