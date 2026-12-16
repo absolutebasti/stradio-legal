@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de" data-title-en="Get the app | Strad.io">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App laden | Strad.io</title>
+<script>
+// Short download link behind the QR code on the start page: phones go straight to their store.
+(function () {
+  var u = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/.test(u) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (ios) return location.replace("https://apps.apple.com/app/id6773037986");
+  if (/Android/i.test(u)) return location.replace("https://play.google.com/store/apps/details?id=de.torchtechnology.stradio");
+  var d = document.documentElement, s = null;
+  try { s = localStorage.getItem("stradio-lang"); } catch (e) {}
+  var l = s === "de" || s === "en" ? s : /^de\b/i.test((navigator.languages || [navigator.language || ""])[0] || "") ? "de" : "en";
+  d.dataset.lang = l; d.lang = l; d.dataset.dev = "other"; d.classList.add("l10n");
+  if (l === "en") document.title = d.getAttribute("data-title-en");
+})();
+</script>
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6773037986">
+<meta name="theme-color" content="#5bbcf6">
+<link rel="icon" type="image/png" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main class="legal">
+  <div class="wrap narrow">
+    <article class="sheet center" lang="de">
+      <img class="app-icon" src="/img/icon.png" width="96" height="96" alt="">
+      <h1>Strad.io laden</h1>
+      <p class="intro">Echtzeit-Strategie für iPhone und Android. Kostenlos, ohne Käufe, ohne Werbung.</p>
+      <div class="badges">
+        <a href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-de.svg" width="144" height="48" alt="Laden im App Store"></a>
+        <a href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-de.png" width="161" height="48" alt="Jetzt bei Google Play"></a>
+      </div>
+      <p class="stand"><a href="/#de">Zur Startseite</a></p>
+    </article>
+    <article class="sheet center" lang="en">
+      <img class="app-icon" src="/img/icon.png" width="96" height="96" alt="">
+      <h1>Get Strad.io</h1>
+      <p class="intro">Real-time strategy for iPhone and Android. Free, no purchases, no ads.</p>
+      <div class="badges">
+        <a href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-en.svg" width="144" height="48" alt="Download on the App Store"></a>
+        <a href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-en.png" width="161" height="48" alt="Get it on Google Play"></a>
+      </div>
+      <p class="stand"><a href="/#en">Go to the start page</a></p>
+    </article>
+  </div>
+</main>
+</body>
+</html>

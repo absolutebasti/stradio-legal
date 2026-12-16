@@ -1,8 +1,151 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Legal notice | Strad.io</title><link rel="stylesheet" href="site.css"></head><body><header><a href="index.html">Strad.io</a><nav><a href="#en" lang="en">English</a> · <a href="#de" lang="de">Deutsch</a></nav></header><main><h1>Strad.io</h1><section id="en" lang="en"><h2>Legal notice</h2><p>Version of 7 December 2026</p><p>TORCHTECHNOLOGY LTD operates Strad.io, provides the game under these terms and is the controller for the game’s personal data.</p>
-<h3>Operator and controller</h3><p>TORCHTECHNOLOGY LTD, private company limited by shares under Cyprus law. Registered office: 25 Martiou 27, D. Michael Tower, Flat/Office 105A, Egkomi, 2408 Nicosia, Cyprus. Registrar of Companies, Nicosia. Company number HE 496008. VAT ID CY60387051J. Contact: <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a>.</p>
-<h3>Representation</h3><p>Directors: FISCUSSERVE LTD (HE 396700) and Andreas Karpasitis.</p>
-<nav><a href="privacy.html#en">Privacy policy</a> · <a href="terms.html#en">Terms of use</a> · <a href="imprint.html#en">Legal notice</a> · <a href="support.html#en">Support and account deletion</a></nav></section><section id="de" lang="de"><h2>Impressum</h2><p>Stand 7. Dezember 2026</p><p>TORCHTECHNOLOGY LTD betreibt Strad.io, ist Vertragspartnerin der Spieler und datenschutzrechtlich Verantwortliche für das Spiel.</p>
-<h3>Anbieter und Verantwortlicher</h3><p>TORCHTECHNOLOGY LTD, Private Company Limited by Shares nach zypriotischem Recht. Sitz: 25 Martiou 27, D. Michael Tower, Flat/Office 105A, Egkomi, 2408 Nicosia, Cyprus. Handelsregister Nikosia, HE 496008. USt-ID CY60387051J. Kontakt: <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a>.</p>
-<h3>Vertretung</h3><p>Directors: FISCUSSERVE LTD (HE 396700) und Andreas Karpasitis.</p>
-<nav><a href="privacy.html#de">Datenschutzerklärung</a> · <a href="terms.html#de">Nutzungsbedingungen</a> · <a href="imprint.html#de">Impressum</a> · <a href="support.html#de">Hilfe und Kontolöschung</a></nav></section></main></body></html>
+<html lang="de" data-title-en="Legal notice | Strad.io">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Impressum | Strad.io</title>
+<script>
+// Before the first paint: #de/#en (links from the app), then ?lang=, then the last choice, then the browser.
+(function () {
+  var d = document.documentElement, k = "stradio-lang", h = location.hash.slice(1), s = null;
+  var q = (location.search.match(/[?&]lang=(de|en)(?:&|$)/) || [])[1];
+  try { if (q) localStorage.setItem(k, q); s = localStorage.getItem(k); } catch (e) {}
+  var l = h === "de" || h === "en" ? h : q || (s === "de" || s === "en" ? s : /^de\b/i.test((navigator.languages || [navigator.language || ""])[0] || "") ? "de" : "en");
+  d.dataset.lang = l; d.lang = l; d.classList.add("l10n");
+  var u = navigator.userAgent || "";
+  d.dataset.dev = /iPhone|iPad|iPod/.test(u) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "ios" : /Android/i.test(u) ? "android" : "other";
+  if (l === "en") document.title = d.getAttribute("data-title-en");
+})();
+</script>
+<meta name="description" content="Impressum von Strad.io: Anbieter ist die TORCHTECHNOLOGY LTD, Nicosia, Republik Zypern.">
+<link rel="canonical" href="https://stradio.torchtechnology.de/imprint.html">
+<meta name="theme-color" content="#5bbcf6">
+<link rel="icon" type="image/png" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Strad.io">
+<meta property="og:title" content="Impressum | Strad.io">
+<meta property="og:description" content="Impressum von Strad.io: Anbieter ist die TORCHTECHNOLOGY LTD, Nicosia, Republik Zypern.">
+<meta property="og:url" content="https://stradio.torchtechnology.de/imprint.html">
+<meta property="og:image" content="https://stradio.torchtechnology.de/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">Zum Inhalt</a>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Strad.io">
+      <img src="/img/icon.png" width="180" height="180" alt="">
+      <span class="logo-word">Strad.io</span>
+    </a>
+    <div class="head-right">
+      <div class="langs" aria-label="Sprache / Language">
+        <a href="?lang=de" hreflang="de" lang="de" data-set-lang="de">DE</a>
+        <a href="?lang=en" hreflang="en" lang="en" data-set-lang="en">EN</a>
+      </div>
+      <a class="btn btn-ink" id="head-get" href="/#laden" data-en="Get the app">App laden</a>
+    </div>
+  </div>
+</header>
+<div class="legal-band">
+  <nav class="wrap narrow" aria-label="Rechtliches" data-en-aria="Legal">
+    <ul class="tabs">
+      <li><a href="/support.html" data-legal="support">Support</a></li>
+      <li><a href="/privacy.html" data-legal="privacy" data-en="Privacy">Datenschutz</a></li>
+      <li><a href="/terms.html" data-legal="terms" data-en="Terms">Nutzung</a></li>
+      <li><a href="/imprint.html" data-legal="imprint" aria-current="page" data-en="Legal notice">Impressum</a></li>
+    </ul>
+  </nav>
+</div>
+
+<main id="main" class="legal">
+  <div class="wrap narrow">
+<article class="sheet" lang="de" id="de">
+<p class="tag">Rechtliches</p>
+<h1>Impressum</h1>
+<p class="stand">Stand: 16. Dezember 2026</p>
+<p class="intro">Angaben nach dem zypriotischen E-Commerce-Gesetz 156(I)/2004 (Richtlinie 2000/31/EG)</p>
+<dl class="facts">
+  <dt>Anbieter der App <span class="nb">Strad.io</span></dt>
+  <dd>TORCHTECHNOLOGY LTD<br>25 Martiou 27, D. Michael Tower, Flat/Office&nbsp;105A<br>Egkomi, 2408 Nicosia, Republik Zypern</dd>
+  <dd>Die Gesellschaft tritt unter der Marke „Torch Technology“ auf. Die App <span class="nb">Strad.io</span> und diese Seiten werden von der TORCHTECHNOLOGY LTD betrieben.</dd>
+  <dt>Rechtsform</dt>
+  <dd>Private Company Limited by Shares nach dem Companies Law (Cap. 113) der Republik Zypern</dd>
+  <dt>Register</dt>
+  <dd>Registrar of Companies and Intellectual Property, Nicosia, Republik Zypern</dd>
+  <dt>Registernummer</dt>
+  <dd>HE&nbsp;496008</dd>
+  <dt>Umsatzsteuer-Identifikationsnummer</dt>
+  <dd>CY60387051J</dd>
+  <dt>Vertreten durch die Directors</dt>
+  <dd>FISCUSSERVE LTD (Registernummer HE&nbsp;396700)<br>Andreas Karpasitis</dd>
+  <dt>Kontakt</dt>
+  <dd>E-Mail <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a><br>Website <a href="https://torchtechnology.de">torchtechnology.de</a></dd>
+  <dt>Verbraucherstreitbeilegung</dt>
+  <dd>Beschwerden kannst du jederzeit direkt an <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a> richten. An Verfahren vor einer Verbraucherschlichtungsstelle nehmen wir derzeit nicht teil. Anerkannte Stellen, auch in Zypern, findest du in der <a href="https://consumer-redress.ec.europa.eu/dispute-resolution-bodies_en">Liste der EU-Kommission</a>; bei grenzüberschreitenden Fragen hilft das Europäische Verbraucherzentrum in deinem Land. Die frühere EU-Plattform zur Online-Streitbeilegung wurde zum 20. Juli 2025 eingestellt.</dd>
+  <dt>Kontaktstelle nach dem Digital Services Act</dt>
+  <dd><a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a>, auf Deutsch oder Englisch. Für Behörden und für Nutzerinnen und Nutzer.</dd>
+</dl>
+</article>
+
+<article class="sheet" lang="en" id="en">
+<p class="tag">Legal</p>
+<h1>Legal notice</h1>
+<p class="stand">Version of 16 December 2026</p>
+<p class="intro">Information under Cyprus E-Commerce Law 156(I)/2004 (Directive 2000/31/EC)</p>
+<dl class="facts">
+  <dt>Provider of the <span class="nb">Strad.io</span> app</dt>
+  <dd>TORCHTECHNOLOGY LTD<br>25 Martiou 27, D. Michael Tower, Flat/Office&nbsp;105A<br>Egkomi, 2408 Nicosia, Republic of Cyprus</dd>
+  <dd>The company trades as “Torch Technology”. The <span class="nb">Strad.io</span> app and these pages are operated by TORCHTECHNOLOGY LTD.</dd>
+  <dt>Legal form</dt>
+  <dd>Private Company Limited by Shares under the Companies Law (Cap. 113) of the Republic of Cyprus</dd>
+  <dt>Register</dt>
+  <dd>Registrar of Companies and Intellectual Property, Nicosia, Republic of Cyprus</dd>
+  <dt>Company number</dt>
+  <dd>HE&nbsp;496008</dd>
+  <dt>VAT ID</dt>
+  <dd>CY60387051J</dd>
+  <dt>Directors</dt>
+  <dd>FISCUSSERVE LTD (company number HE&nbsp;396700)<br>Andreas Karpasitis</dd>
+  <dt>Contact</dt>
+  <dd>E-mail <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a><br>Website <a href="https://torchtechnology.de">torchtechnology.de</a></dd>
+  <dt>Consumer dispute resolution</dt>
+  <dd>You can send complaints directly to <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a> at any time. We do not currently take part in proceedings before a consumer dispute resolution body. Recognised bodies, including in Cyprus, are listed by the <a href="https://consumer-redress.ec.europa.eu/dispute-resolution-bodies_en">European Commission</a>; for cross-border questions the European Consumer Centre in your country can help. The former EU online dispute resolution platform was discontinued on 20 July 2025.</dd>
+  <dt>Digital Services Act point of contact</dt>
+  <dd><a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a>, in German or English. For authorities and for users.</dd>
+</dl>
+</article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="logo" href="/"><img src="/img/icon.png" width="180" height="180" alt=""><span class="logo-word">Strad.io</span></a>
+      <nav aria-label="Rechtliches" data-en-aria="Legal">
+        <a href="/imprint.html" data-legal="imprint" data-en="Legal notice">Impressum</a>
+        <a href="/privacy.html" data-legal="privacy" data-en="Privacy policy">Datenschutz</a>
+        <a href="/terms.html" data-legal="terms" data-en="Terms of use">Nutzungsbedingungen</a>
+        <a href="/support.html" data-legal="support">Support</a>
+        <a href="/delete-account.html" data-legal="delete-account" data-en="Delete account">Konto löschen</a>
+      </nav>
+    </div>
+    <div class="copy">
+      <p>© 2026 TORCHTECHNOLOGY&nbsp;LTD</p>
+      <div class="langs" aria-label="Sprache / Language">
+        <a href="?lang=de" hreflang="de" lang="de" data-set-lang="de">DE</a>
+        <a href="?lang=en" hreflang="en" lang="en" data-set-lang="en">EN</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="/legal.js"></script>
+</body>
+</html>

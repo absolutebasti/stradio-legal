@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de" data-title-en="Delete account | Strad.io">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Konto löschen | Strad.io</title>
+<script>
+// Before the first paint: #de/#en (links from the app), then ?lang=, then the last choice, then the browser.
+(function () {
+  var d = document.documentElement, k = "stradio-lang", h = location.hash.slice(1), s = null;
+  var q = (location.search.match(/[?&]lang=(de|en)(?:&|$)/) || [])[1];
+  try { if (q) localStorage.setItem(k, q); s = localStorage.getItem(k); } catch (e) {}
+  var l = h === "de" || h === "en" ? h : q || (s === "de" || s === "en" ? s : /^de\b/i.test((navigator.languages || [navigator.language || ""])[0] || "") ? "de" : "en");
+  d.dataset.lang = l; d.lang = l; d.classList.add("l10n");
+  var u = navigator.userAgent || "";
+  d.dataset.dev = /iPhone|iPad|iPod/.test(u) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "ios" : /Android/i.test(u) ? "android" : "other";
+  if (l === "en") document.title = d.getAttribute("data-title-en");
+})();
+</script>
+<meta name="description" content="So löschst du dein Strad.io-Konto und deine Daten, in der App oder per E-Mail ohne App.">
+<link rel="canonical" href="https://stradio.torchtechnology.de/delete-account.html">
+<meta name="theme-color" content="#5bbcf6">
+<link rel="icon" type="image/png" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Strad.io">
+<meta property="og:title" content="Konto löschen | Strad.io">
+<meta property="og:description" content="So löschst du dein Strad.io-Konto und deine Daten, in der App oder per E-Mail ohne App.">
+<meta property="og:url" content="https://stradio.torchtechnology.de/delete-account.html">
+<meta property="og:image" content="https://stradio.torchtechnology.de/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">Zum Inhalt</a>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Strad.io">
+      <img src="/img/icon.png" width="180" height="180" alt="">
+      <span class="logo-word">Strad.io</span>
+    </a>
+    <div class="head-right">
+      <div class="langs" aria-label="Sprache / Language">
+        <a href="?lang=de" hreflang="de" lang="de" data-set-lang="de">DE</a>
+        <a href="?lang=en" hreflang="en" lang="en" data-set-lang="en">EN</a>
+      </div>
+      <a class="btn btn-ink" id="head-get" href="/#laden" data-en="Get the app">App laden</a>
+    </div>
+  </div>
+</header>
+<div class="legal-band">
+  <nav class="wrap narrow" aria-label="Rechtliches" data-en-aria="Legal">
+    <ul class="tabs">
+      <li><a href="/support.html" data-legal="support">Support</a></li>
+      <li><a href="/privacy.html" data-legal="privacy" data-en="Privacy">Datenschutz</a></li>
+      <li><a href="/terms.html" data-legal="terms" data-en="Terms">Nutzung</a></li>
+      <li><a href="/imprint.html" data-legal="imprint" data-en="Legal notice">Impressum</a></li>
+    </ul>
+  </nav>
+</div>
+
+<main id="main" class="legal">
+  <div class="wrap narrow">
+<article class="sheet" lang="de" id="de">
+<p class="tag">Hilfe</p>
+<h1>Konto löschen</h1>
+<p class="stand">Stand: 16. Dezember 2026</p>
+<p class="intro">So löschst du dein <span class="nb">Strad.io</span>-Konto und die Daten dazu, in der App oder per E-Mail, auch ohne die App.</p>
+<div class="prose">
+<h2>In der App</h2>
+<ol class="steps-list">
+  <li>Öffne im Hauptmenü den <strong>Spielerpass</strong>.</li>
+  <li>Tippe auf <strong>„Konto löschen“</strong>.</li>
+  <li>Bestätige mit <strong>„Endgültig löschen“</strong>.</li>
+</ol>
+<p>Dein Konto, dein Spielername, dein Spielfortschritt, deine Statistiken und dein Spielverlauf werden sofort und dauerhaft gelöscht. Partien, die du mit anderen gespielt hast, bleiben für deine Mitspieler erhalten, aber ohne Bezug zu dir.</p>
+
+<h2>Ohne App</h2>
+<p>Schreib an <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a> mit dem Betreff „Konto löschen“ und nenne deinen Spielernamen. Hast du ein Konto mit E-Mail, schreib bitte von dieser Adresse. Wir können einen Nachweis verlangen, dass dir das Konto gehört, und bestätigen dir die Löschung per E-Mail, spätestens innerhalb eines Monats.</p>
+
+<h2>Was danach bleibt</h2>
+<ul>
+  <li><strong>Auf deinem Gerät:</strong> Einstellungen, Coins, Emotes, Sterne und Kartenmotive liegen nur dort. Sie verschwinden, wenn du die App löschst.</li>
+  <li><strong>Nutzungsereignisse:</strong> werden von deinem Konto getrennt und spätestens nach 90 Tagen gelöscht; nur zusammengefasste Statistiken ohne Personenbezug bleiben.</li>
+  <li><strong>Supportnachrichten:</strong> bis die Anfrage erledigt ist und gesetzliche Fristen es verlangen.</li>
+</ul>
+<div class="box"><p><strong>Käufe und Abos:</strong> <span class="nb">Strad.io</span> ist kostenlos und hat keine Käufe oder Abos. Es gibt also nichts zu kündigen.</p></div>
+<p>Mehr dazu in der <a href="/privacy.html" data-legal="privacy">Datenschutzerklärung</a>.</p>
+</div>
+</article>
+
+<article class="sheet" lang="en" id="en">
+<p class="tag">Help</p>
+<h1>Delete account</h1>
+<p class="stand">Version of 16 December 2026</p>
+<p class="intro">How to delete your <span class="nb">Strad.io</span> account and its data, in the app or by email, even without the app.</p>
+<div class="prose">
+<h2>In the app</h2>
+<ol class="steps-list">
+  <li>Open the <strong>player passport</strong> from the main menu.</li>
+  <li>Tap <strong>“Delete Account”</strong>.</li>
+  <li>Confirm with <strong>“Delete forever”</strong>.</li>
+</ol>
+<p>Your account, player name, progression, stats and match history are deleted at once and for good. Matches you played with others stay for the other players, but without any link to you.</p>
+
+<h2>Without the app</h2>
+<p>Email <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a> with the subject “Delete account” and your player name. If your account has an email address, please write from that address. We may ask for proof that the account is yours, and we confirm the deletion by email within one month at the latest.</p>
+
+<h2>What remains</h2>
+<ul>
+  <li><strong>On your device:</strong> settings, coins, emotes, stars and map designs are stored only there. They go when you delete the app.</li>
+  <li><strong>Usage events:</strong> are unlinked from your account and deleted after 90 days at the latest; only aggregated statistics without personal reference remain.</li>
+  <li><strong>Support emails:</strong> until your request is resolved and as long as the law requires.</li>
+</ul>
+<div class="box"><p><strong>Purchases and subscriptions:</strong> <span class="nb">Strad.io</span> is free and has no purchases or subscriptions, so there is nothing to cancel.</p></div>
+<p>More in the <a href="/privacy.html" data-legal="privacy">privacy policy</a>.</p>
+</div>
+</article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="logo" href="/"><img src="/img/icon.png" width="180" height="180" alt=""><span class="logo-word">Strad.io</span></a>
+      <nav aria-label="Rechtliches" data-en-aria="Legal">
+        <a href="/imprint.html" data-legal="imprint" data-en="Legal notice">Impressum</a>
+        <a href="/privacy.html" data-legal="privacy" data-en="Privacy policy">Datenschutz</a>
+        <a href="/terms.html" data-legal="terms" data-en="Terms of use">Nutzungsbedingungen</a>
+        <a href="/support.html" data-legal="support">Support</a>
+        <a href="/delete-account.html" data-legal="delete-account" data-en="Delete account">Konto löschen</a>
+      </nav>
+    </div>
+    <div class="copy">
+      <p>© 2026 TORCHTECHNOLOGY&nbsp;LTD</p>
+      <div class="langs" aria-label="Sprache / Language">
+        <a href="?lang=de" hreflang="de" lang="de" data-set-lang="de">DE</a>
+        <a href="?lang=en" hreflang="en" lang="en" data-set-lang="en">EN</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="/legal.js"></script>
+</body>
+</html>

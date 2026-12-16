@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Strad.io: Weltherrschaft – Echtzeit-Strategie für iPhone und Android</title>
 <script>
-// Before the first paint: language (#de/#en, then ?lang=, then the browser; nothing is stored) and device (store badge).
+// Before the first paint: language (#de/#en, then ?lang=, then the last choice, then the browser) and device (store badge).
 (function () {
-  var d = document.documentElement, h = location.hash.slice(1);
+  var d = document.documentElement, h = location.hash.slice(1), s = null;
   var q = (location.search.match(/[?&]lang=(de|en)(?:&|$)/) || [])[1];
-  var l = h === "de" || h === "en" ? h : q;
+  try { if (q) localStorage.setItem("stradio-lang", q); s = localStorage.getItem("stradio-lang"); } catch (e) {}
+  var l = h === "de" || h === "en" ? h : q || (s === "de" || s === "en" ? s : "");
   if (!l) l = /^de\b/i.test((navigator.languages || [navigator.language || ""])[0] || "") ? "de" : "en";
   d.dataset.lang = l;
   d.lang = l;
@@ -329,7 +330,7 @@
         <details><summary><span data-en="Do I need an account?">Brauche ich ein Konto?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary><p data-en="No. You can start right away as a guest and turn the guest account into a full account with your email address later.">Nein. Du startest sofort als Gast und kannst daraus später mit deiner E-Mail-Adresse ein festes Konto machen.</p></details>
         <details><summary><span data-en="Can I play offline?">Kann ich offline spielen?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary><p data-en="Yes. Matches against bots and the tutorial run without internet. They don’t count towards ranked or your level.">Ja. Partien gegen Bots und das Tutorial laufen ohne Internet. Sie zählen nicht für Rangliste und Level.</p></details>
         <details><summary><span data-en="How many people can play?">Wie viele spielen mit?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary><p data-en="Two to four. Duels are one on one, battle royale and private rooms take up to four players.">Zwei bis vier. Duelle zu zweit, Battle Royale und private Räume mit bis zu vier Spielern.</p></details>
-        <details><summary><span data-en="How do I delete my account?">Wie lösche ich mein Konto?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary><p data-en='In the player pass, choose “Delete account”. Without access to the app, <a href="/support.html#en">support</a> will help.'>Im Spielerpass unter „Konto löschen“. Ohne Zugriff auf die App hilft dir der <a href="/support.html#de">Support</a>.</p></details>
+        <details><summary><span data-en="How do I delete my account?">Wie lösche ich mein Konto?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary><p data-en='In the player passport, choose “Delete Account”. Without the app, it works by email: <a href="/delete-account.html#en">all steps</a>.'>Im Spielerpass unter „Konto löschen“. Ohne App geht es per E-Mail: <a href="/delete-account.html#de">alle Schritte</a>.</p></details>
       </div>
     </div>
   </section>
@@ -341,6 +342,7 @@
       <div class="badges">
         <a class="only-ios" href="https://apps.apple.com/app/id6773037986"><img src="/img/app-store-de.svg" data-en-src="/img/app-store-en.svg" width="144" height="48" alt="Laden im App Store" data-en-alt="Download on the App Store"></a>
         <a class="only-android" href="https://play.google.com/store/apps/details?id=de.torchtechnology.stradio"><img src="/img/google-play-de.png" data-en-src="/img/google-play-en.png" width="161" height="48" alt="Jetzt bei Google Play" data-en-alt="Get it on Google Play"></a>
+        <a class="qr" href="/app" aria-hidden="true" tabindex="-1"><img src="/img/qr-app.svg" width="72" height="72" alt=""><span data-en="Scan with<br>your phone">Mit dem Handy<br>scannen</span></a>
       </div>
       <p class="news"><strong data-en="New in version 1.2.1">Neu in Version 1.2.1</strong><span data-en="Getting into a match is now clearer: three steps show where you are, and a large clock counts down your start pick.">Der Weg in eine Partie ist jetzt klarer: Drei Schritte zeigen, wo du stehst, und eine große Uhr zählt die Startwahl herunter.</span></p>
     </div>
@@ -352,13 +354,20 @@
     <div class="footer-top">
       <a class="logo" href="/"><img src="/img/icon.png" width="180" height="180" alt=""><span class="logo-word">Strad.io</span></a>
       <nav aria-label="Rechtliches" data-en-aria="Legal">
-        <a href="/support.html#de" data-legal="support">Support</a>
+        <a href="/imprint.html#de" data-legal="imprint" data-en="Legal notice">Impressum</a>
         <a href="/privacy.html#de" data-legal="privacy" data-en="Privacy policy">Datenschutz</a>
         <a href="/terms.html#de" data-legal="terms" data-en="Terms of use">Nutzungsbedingungen</a>
-        <a href="/imprint.html#de" data-legal="imprint" data-en="Legal notice">Impressum</a>
+        <a href="/support.html#de" data-legal="support">Support</a>
+        <a href="/delete-account.html#de" data-legal="delete-account" data-en="Delete account">Konto löschen</a>
       </nav>
     </div>
-    <p data-en="Strad.io is a game by TORCHTECHNOLOGY&nbsp;LTD.">Strad.io ist ein Spiel der TORCHTECHNOLOGY&nbsp;LTD.</p>
+    <div class="copy">
+      <p>© 2026 TORCHTECHNOLOGY&nbsp;LTD</p>
+      <div class="langs" aria-label="Sprache / Language">
+        <a href="#de" hreflang="de" lang="de" data-set-lang="de">DE</a>
+        <a href="#en" hreflang="en" lang="en" data-set-lang="en">EN</a>
+      </div>
+    </div>
     <p class="marks" data-en="Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.">Apple und das Apple-Logo sind Marken der Apple Inc., die in den USA und weiteren Ländern eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Google Play und das Google Play-Logo sind Marken der Google LLC.</p>
   </div>
 </footer>

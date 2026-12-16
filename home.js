@@ -40,6 +40,7 @@
   document.querySelectorAll("[data-set-lang]").forEach(function (a) {
     a.addEventListener("click", function (e) {
       e.preventDefault();
+      try { localStorage.setItem("stradio-lang", a.dataset.setLang); } catch (err) {}
       setLang(a.dataset.setLang);
       history.replaceState(null, "", "#" + a.dataset.setLang);
     });
